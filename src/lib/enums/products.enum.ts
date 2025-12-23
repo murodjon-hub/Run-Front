@@ -1,28 +1,24 @@
 export enum ProductSize {
-    SMALL = "SMALL",
-    NORMAL = "NORMAL",
-    LARGE = "LARGE",
-    SET = "SET",
+    EXTRASMALL = "260",
+    SMALL = "265",
+    NORMAL = "270",
+    LARGE = "275",
+    EXTRALARGE = "280",
 }
 
-export enum ProductVolume {
-    HALF = 0.5,
-    ONE = 1,
-    ONE_POINT_TWO = 1.2,
-    ONE_POINT_FIVE = 1.5,
-    TWO = 2,
-}
 
 export enum ProductStatus {
-    PAUSE = "PAUSE",
+    PAUSE ="PAUSE",
     PROCESS = "PROCESS",
+    SOLDOUT = "SOLDOUT",
     DELETE = "DELETE",
 }
 
 export enum ProductCollection {
-    DISH ="DISH",
-    SALAD = "SALAD",
-    DESSERT = "DESSERT",
-    DIRINK = "DRINK",
-    OTHER = "OTHER",
+    NIKE ="NIKE",
+    ADIDAS = "ADIDAS",
+    NEWBALANCE = "NEWBALANCE",
+    PUMA = "PUMA",
+    FILA = "FILA",
+    DIRINK = "DIRINK",
 }

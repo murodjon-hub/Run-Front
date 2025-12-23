@@ -47,7 +47,7 @@ const [productSearch, setProductSearch] = useState<ProductInquiry>({
    page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.NIKE,
     search: "",
 });
 
@@ -145,57 +145,57 @@ const chooseDishHandler = (id: string) => {
 
         <Button
           variant="contained" className= "frame-btn2"
-          onClick={() => searchCollectionHandler(ProductCollection.DISH)}
+          onClick={() => searchCollectionHandler(ProductCollection.NIKE)}
             color={
-            productSearch.productCollection === ProductCollection.DISH
+            productSearch.productCollection === ProductCollection.NIKE
              ? "primary" : "secondary"
           }
         >
-          <span>DISH</span>
+          <span>NIKE</span>
         </Button>
 
         <Button
           variant="contained" className= "frame-btn2"
-          onClick={() => searchCollectionHandler(ProductCollection.SALAD)}
+          onClick={() => searchCollectionHandler(ProductCollection.ADIDAS)}
             color={
-            productSearch.productCollection === ProductCollection.SALAD
+            productSearch.productCollection === ProductCollection.ADIDAS
              ? "primary" : "secondary"
           }
         >
-          <span>SALAD</span>
+          <span>ADIDAS</span>
         </Button>
 
         <Button
           variant="contained" className= "frame-btn2"
-          onClick={() => searchCollectionHandler(ProductCollection.DIRINK)}
+          onClick={() => searchCollectionHandler(ProductCollection.PUMA)}
             color={
-            productSearch.productCollection === ProductCollection.DIRINK
+            productSearch.productCollection === ProductCollection.PUMA
              ? "primary" : "secondary"
           }
         >
-          <span>DRINKS</span>
+          <span>PUMA</span>
         </Button>
 
         <Button
           variant="contained" className= "frame-btn2"
-          onClick={() => searchCollectionHandler(ProductCollection.DESSERT)}
+          onClick={() => searchCollectionHandler(ProductCollection.NEWBALANCE)}
             color={
-            productSearch.productCollection === ProductCollection.DESSERT
+            productSearch.productCollection === ProductCollection.NEWBALANCE
              ? "primary" : "secondary"
           }
         >
-          <span>DESSERTS</span>
+          <span>NEW BALANCE</span>
         </Button>
 
         <Button
           variant="contained" className= "frame-btn2"
-          onClick={() => searchCollectionHandler(ProductCollection.OTHER)}
+          onClick={() => searchCollectionHandler(ProductCollection.FILA)}
             color={
-            productSearch.productCollection === ProductCollection.OTHER
+            productSearch.productCollection === ProductCollection.FILA
              ? "primary" : "secondary"
           }
         >
-          <span>OTHER</span>
+          <span>FILA</span>
         </Button>
 
       </Box>

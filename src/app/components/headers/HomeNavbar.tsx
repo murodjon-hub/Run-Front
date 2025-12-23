@@ -42,10 +42,10 @@ export default function HomeNavbar(props: HomeNavbarProps) {
      return <div className="home-navbar">
         <Container className="navbar-conainer">
             <Stack className="menu">
-                <Box className={"hover-line"}>
+                <Box className={"hover-lineEQE"}>
                     <NavLink to="/">
                     <img 
-                    className="brand-logo" src="/icons/burak.svg" />
+                    className="brand-logo" src="/icons/RunLogo.png" />
                     </NavLink>
                 </Box>
                 <Stack className="links">
@@ -137,9 +137,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             </Stack>
             <Stack className="header-frame">
                 <Stack className="detail">
-                    <Box className={"head-main-txt"}>World's Most Delicious Cousine</Box>
-                    <Box className={"wel-txt"}>The Choice, not just choice</Box>
-                    <Box className={"service-txt"}>24 hours service</Box>
+                   
                     <Box className={"signup"}>
                         {!authMember ? (
                             <Button 

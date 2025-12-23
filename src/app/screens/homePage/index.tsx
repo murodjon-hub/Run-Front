@@ -38,7 +38,7 @@ product.getProducts(
  {   page: 1,
     limit: 4,
     order: "productViews",
-    productCollection: ProductCollection.DISH, 
+    productCollection: ProductCollection.NIKE, 
 } )
 .then(data => {
     setPopularDishes(data);

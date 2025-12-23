@@ -34,7 +34,7 @@ export default function NewDishes() {
               {newDishes.length !== 0 ? (
               newDishes.map((product: Product) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`
-                const sizeVolume = product.productCollection === ProductCollection.DIRINK 
+                const sizeVolume = product.productCollection === ProductCollection.NIKE 
                 ? product.productVolume + "l"
                 : product.productSize + "size";
 
