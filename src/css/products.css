@@ -1,0 +1,412 @@
+.products-page{
+     width: 100%;
+    height: auto;
+}
+ .products-page .products-frame{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+}
+
+.products-page .products-frame .head-card{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: auto;
+  justify-content:right;
+  gap: 200px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.products-page .products-frame .btn-box{
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  gap: 5px;
+}
+
+
+
+.products-page .products-frame .btn-box2 {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+.products-page .frame-btn-selected2,
+.frame-btn2 {
+  width: 60px;
+  height: 120px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* .products-page .frame-btn-selected2 {
+  background: #343434;
+}
+
+.products-page .frame-btn2 {
+  background: #d7b586;
+} */
+
+.products-page .frame-btn2 span,
+.frame-btn-selected2 span {
+  display: inline-block;
+  transform: rotate(-90deg);
+}
+
+
+
+.products-page .products-frame .main-products .category-title {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 43px;
+}
+
+
+.products-page .products-frame .cards-frame {
+ 
+  margin-top: 47px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;           
+  gap: 25px;               
+  align-items: center;
+  justify-content: center;
+  
+}
+
+
+
+.products-page .products-frame  .cards-frame .card {
+width: 215px;
+height: auto;
+cursor: pointer;
+border-radius: 0px 50px 0px 0px;
+}
+
+.products-page .products-frame  .cards-frame .card .shoppingcard {
+  position: absolute;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 160px;
+  opacity: 0;
+  width: 54px;
+  height: 36px;
+  margin-left: 75px;
+}
+
+.products-page .products-frame  .cards-frame .card .shoppingcard2 {
+  position: absolute;
+  z-index: 200;
+  margin-top: 255px;
+  margin-left: 175px;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+}
+.products-page .products-frame  .cards-frame .card:hover img {
+opacity: 80%;
+}
+.products-page .products-frame  .cards-frame .card:hover .shoppingcard2{
+opacity: 100%;
+}
+
+.products-page .products-frame  .cards-frame .card:hover .shoppingcard{
+opacity: 100%;
+}
+.products-page .products-frame  .cards-frame .card .img{
+border-radius: 0px 50px 0px 0px;
+background: rgba(196, 196, 196, 1);
+width: 213px;
+height: 215px;
+z-index: 0;
+}
+
+.products-page .products-frame .product-sale {
+  position: absolute;
+  margin-top: 10px;
+  margin-left: 10px;
+  z-index: 100;
+  width: 90px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff9200;
+  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 25px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 21px;
+  color: #f8f8f8;
+}
+
+.products-page .products-frame .product-detail .title{
+color: rgba(52, 52, 52, 1);
+font-family: Poppins;
+font-size: 20px;
+font-weight: 600;
+line-height: 30px;
+letter-spacing: 0%;
+}
+
+.products-page .products-frame .price {
+  display: flex;
+  flex-direction: row;
+margin-top: -15px;
+}
+
+.products-page .products-frame .price .price-txt {
+color: rgba(227, 192, 141, 1);
+
+font-family: Poppins;
+font-size: 24px;
+font-weight: 600;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: left;
+}
+
+/*BOARD*/
+.burak-branches {
+  margin-top: 67px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  width: 100%;
+  height: 630px;
+  background: rgba(13, 21, 24, 1);
+}
+
+.burak-branches .category-title {
+  margin-top: 84px;
+  color: rgba(227, 192, 141, 1);
+  font-family: Roboto;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 42px;
+  text-align: left;
+}
+
+.burak-branches .board {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.burak-branches .board .box-card {
+border-radius: 20px;
+box-shadow: 0px 0px 22px 0px rgb(104, 104, 104);
+background: rgba(13, 21, 24, 1);
+  margin-top: 70px;
+  width: 238.07px;
+  height: 331.69px;
+}
+
+/*ADRESS*/
+
+.address {
+  display: flex;
+  align-items: center;
+}
+
+.adress .title {
+margin-top: 47px;
+color: rgba(52, 52, 52, 1);
+font-family: Roboto Serif;
+font-size: 36px;
+font-weight: 600;
+line-height: 42px;
+letter-spacing: 0%;
+text-align: center;
+}
+
+/*CHOSEN PRODUCTS*/
+/** ChosenProduct **/
+
+.products-page .chosen-product {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: #f8f8ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.products-page .chosen-product .product-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 80px;
+  margin-bottom: 150px;
+}
+
+.products-page .chosen-product .chosen-product-slider {
+  width: 48%;
+  height: 480px;
+  background: #ffffff;
+  box-shadow: 9px 13px 14px 5px rgba(0, 0, 0, 0.25),
+    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.products-page .chosen-product .chosen-product-slider .swiper-area {
+  --swiper-navigation-color: #fff;
+  --swiper-pagination-color: #fff;
+  width: 100%;
+  height: 1020px;
+}
+
+.products-page
+  .chosen-product
+  .chosen-product-slider
+  .swiper-area
+  .slider-image {
+  width: 100%;
+  height: 100%;
+}
+
+.products-page .chosen-product .chosen-product-info {
+  padding: 30px 40px;
+  width: 49%;
+  height: 480px;
+  display: flex;
+  background: #ffffff;
+  box-shadow: 9px 13px 14px 5px rgba(0, 0, 0, 0.25),
+    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+}
+
+.products-page .chosen-product .chosen-product-info .info-box {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.products-page .chosen-product .info-box .product-name {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+  color: #000000;
+}
+
+.products-page .chosen-product .info-box .resto-name {
+  margin-top: 16px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 15px;
+  color: #979797;
+}
+
+.products-page .chosen-product .info-box .rating-box {
+  margin-top: 20px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-page .chosen-product .rating-box .star-box {
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.products-page .chosen-product .rating-box .evaluation-box {
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.products-page .chosen-product .rating-box .evaluation-box .product-view {
+  display: flex;
+  align-items: center;
+}
+
+.products-page .chosen-product .info-box .product-desc {
+  height: 112px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 22px;
+  color: #000000;
+}
+
+.products-page .chosen-product .info-box .product-price {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-page .chosen-product .product-price span {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 22px;
+  color: #000000;
+}
+
+.products-page .chosen-product .button-box {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-page .chosen-product .button-box button {
+  width: 230px;
+  height: 44px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+  color: #f8f8ff;
+}
+
+.products-page .chosen-product .title {
+  font-family: "Dancing Script";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 43px;
+  margin-top: 40px;
+}

@@ -1,0 +1,258 @@
+.order-page{
+   width: 100%;
+  height: auto;
+}
+.order-page .order-container{
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+
+
+/*USER CARD*/
+.order-page .order-right{
+  width: auto;
+  height: auto;
+}
+.order-page .order-right .user-card {
+margin-top: 100px;
+width: 352px;
+height: 288px;
+display: flex;
+flex-direction: column;
+align-items: center;
+border-radius: 16px;
+box-shadow: 14px 14px 5px 0px rgba(187, 187, 191, 1),inset 0px 1px 11px 12px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
+}
+
+.order-page .order-right .user-card .user-card-img {
+position: relative;
+align-items: center;
+margin-top: 29px;
+width: 97px;
+height: 92px;
+border-radius: 37px;
+box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+margin-left: 45px;
+}
+
+.order-page .order-right .user-card .user-card-icon {
+position: absolute;
+padding: 3px;
+color: #ffffff;
+z-index: 100;
+margin-top: -20px;
+margin-left: 120px;
+width: 20px;
+height: 20px;
+border-radius: 37px;
+background: rgba(0, 0, 0, 0.33);
+}
+
+.order-page .order-right .user-card .user-card-txt {
+color: rgba(8, 9, 13, 1);
+margin-top: 7px;
+font-family: Commissioner;
+font-size: 28px;
+font-weight: 500;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: center;
+}
+
+.order-page .order-right .user-card .user-card-txt2 {
+  margin-top: -30px;
+color: rgba(161, 161, 161, 1);
+font-family: Commissioner;
+font-size: 20px;
+font-weight: 500;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: center;
+}
+.order-page .order-right .user-card .user-location-icon {
+margin-top: 5px;
+width: 24px;
+height: 24px;
+}
+
+.order-page .order-right .user-card .user-location-txt {
+color: rgba(0, 0, 0, 1);
+margin-top: 5px;
+font-family: DM Sans;
+font-size: 14px;
+font-weight: 400;
+line-height: 24px;
+letter-spacing: 0%;
+text-align: left;
+}
+
+/* === PAYMENT CARD === */
+
+.order-page .order-right .payment-card {
+margin-top: 40px;
+margin-bottom: 30px;
+width: 352px;
+height: 288px;
+display: flex;
+flex-direction: column;
+align-items: center;
+border-radius: 16px;
+box-shadow: 14px 14px 5px 0px rgba(187, 187, 191, 1),inset 0px 1px 11px 12px rgba(211, 211, 231, 1),inset 0px 4px 16px 0px rgba(242, 189, 87, 0.04);
+}
+
+.order-page .order-right .payment-card .card-number #card-number {
+margin-top: 30px;
+width: 312px;
+height: 40px;
+box-sizing: border-box;
+border: 1px solid rgba(180, 170, 170, 1);
+border-radius: 5px;
+background: rgba(245, 245, 245, 1);
+color: rgba(119, 119, 119, 1);
+font-family: sans-serif;
+font-size: 15px;
+font-weight: 500;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: left;
+}
+
+.order-page .order-right .payment-card #card-date {
+margin-top: 20px;
+width: 142px;
+height: 40px;
+box-sizing: border-box;
+border: 1px solid rgba(180, 170, 170, 1);
+border-radius: 5px;
+background: rgba(245, 245, 245, 1);
+color: rgba(119, 119, 119, 1);
+font-family: sans-serif;
+font-size: 15px;
+font-weight: 500;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: left;
+}
+
+.order-page .order-right .payment-card #card-code {
+margin-top: 20px;
+width: 142px;
+height: 40px;
+box-sizing: border-box;
+border: 1px solid rgba(180, 170, 170, 1);
+border-radius: 5px;
+background: rgba(245, 245, 245, 1);
+color: rgba(119, 119, 119, 1);
+font-family: sans-serif;
+font-size: 15px;
+font-weight: 500;
+line-height: 36px;
+letter-spacing: 0%;
+text-align: left;
+}
+.order-page .order-right .payment-card .card-pay-img {
+margin-top: 30px;
+}
+
+/* === MAIN OUTER CARD === */
+.order-main-box {
+  width: 600px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin: 25px auto;
+  box-shadow: 10px 14px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* === SCROLL AREA === */
+.order-box-scroll {
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* === EACH ORDER ROW === */
+.orders-name-price {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* === DISH IMAGE === */
+.order-dish-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+/* === FOOD NAME === */
+.title-dish {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* === PRICE BOX (right side) === */
+.price-box {
+  display: flex;
+  margin-left: 300px;
+  gap: 1px;
+}
+
+.price-box p {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.price-box img {
+  width: 14px;
+  opacity: 0.7;
+}
+
+/* === TOTAL PRICE SECTION === */
+.total-price-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+  margin-top: 10px;
+}
+
+.box-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.box-total p {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.box-total img {
+  width: 13px;
+  opacity: 0.7;
+  margin-right: 12px;
+}
+
+
+
+
+.order-main-box .verify-button2 {
+width: 128px;
+height: 26px;
+font-size: 10px;
+}
+
+.order-main-box .verify-button2 .data-compl {
+font-size: 8px;
+}
