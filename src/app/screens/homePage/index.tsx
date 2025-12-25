@@ -66,8 +66,8 @@ member.getTopUsers()
 }, []);
 
     return <div className="homepage">
-        <Statistics/>
         <PopularDishes/>
+        <Statistics/>
         <NewDishes/>
         <Advertisement/>
         <ActiveUsers/>

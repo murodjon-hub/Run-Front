@@ -61,47 +61,109 @@ color: rgba(215, 181, 134, 1);
 .homepage .popular-dishes-frame {
     width: 100%;
     height: 580px;
-    display: flex;
     background: #f8f8ff;
 }
  .homepage .popular-dishes-frame .popular-section {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+   margin-top: 45px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+ 
 }
 
 .homepage .popular-dishes-frame .popular-section .category-title {
   color: #000;
   text-align: center;
-  font-family: "Roboto Serif";
   font-size: 36px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
   letter-spacing: 1.44px;
+  margin-bottom: 50px;
 }
 .homepage .popular-dishes-frame .popular-section .cards-frame {
   width: 100%;
-  margin-top: 43px;
-  display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
 
 .homepage .popular-dishes-frame .popular-section .card {
-min-height: 430px;
-min-width: 300px;
-cursor: pointer;
+  height: 360px;
+  width: 250px;
+  cursor: pointer;
+  position: relative; /* MUHIM */
+  padding-bottom: 40px; /* button joyi uchun */
+}
+.homepage .popular-dishes-frame .popular-section .card .product__image{
+  width: 130%;
+  margin-left: -15%;
+  margin-right: -40%;
+  margin-top: -40px;
+  padding-bottom: 70px;
+  max-width: none;
+  transform: rotate(-10deg);
 }
 
-.homepage .popular-dishes-frame .cards-frame .card .card-cover {
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.4),
-        rgba(0, 0, 0, 0) 200px
-    ),
-    linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 300px);
+
+.homepage .popular-dishes-frame .product__btn {
+  position: absolute;
+  bottom: -20px;      /* carddan tashqariga chiqadi */
+  margin-left: 100px;
+  padding: 8px 30px;
+ border: unset;
+ border-radius: 5px;
+ color: #ffffff;
+ z-index: 1;
+ background-color: rgba(207, 9, 44, 0.95);
+ font-weight: 1000;
+ font-size: 14px;
+ -webkit-box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+ box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+ transition: all 250ms;
+ overflow: hidden;
+}
+
+.homepage .popular-dishes-frame .product-price {
+  
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: -25px;
+  left: -25px;
+  width: 60px;
+  height: 60px;
+  background-color: rgba(0, 0, 0, 0.95);
+  color: #fff;
+  border-radius: 50%;
+
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.homepage .popular-dishes-frame .product__btn::before {
+ content: "";
+ position: absolute;
+ top: 0;
+ left: 0;
+ height: 100%;
+ width: 0;
+ border-radius: 5px;
+ background-color: #212121;
+ z-index: -1;
+ -webkit-box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+ box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+ transition: all 250ms
+}
+
+.homepage .popular-dishes-frame .product__btn:hover {
+ color: #e8e8e8;
+}
+
+.homepage .popular-dishes-frame .product__btn:hover::before {
+ width: 100%;
 }
 
 .homepage .popular-dishes-frame .no-data {

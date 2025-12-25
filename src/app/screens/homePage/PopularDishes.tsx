@@ -29,7 +29,7 @@ export default function PopularDishes () {
  <div className="popular-dishes-frame">
 <Container>
   <Stack className="popular-section">
-                    <Box className="category-title"> Popular Dishes</Box>
+                    <Box className="category-title">Trending Products</Box>
                     <Stack className="cards-frame">
                     {popularDishes.length !== 0 ? (
                      popularDishes.map((product: Product) => {
@@ -37,9 +37,11 @@ export default function PopularDishes () {
 
  return (
     <CssVarsProvider key={product._id}>
+      <Stack display={"flex"}>
       <Card className={"card"}>
+        <Box className="product-price">${product.productPrice}</Box>
       <CardCover>
-        <img src={imagePath} alt=""/>
+        <img className="product__image" src={imagePath} alt=""/>
       </CardCover>
       <CardCover className={"card-cover"}/>
       <CardContent sx={{ justifyContent: 'flex-end' }}>
@@ -49,7 +51,7 @@ export default function PopularDishes () {
   <Typography
     level="h2"
     fontSize="lg"
-    textColor="#fff"
+    textColor="#000000ff"
     mb={1}
   >
     {product.productName}
@@ -69,24 +71,14 @@ export default function PopularDishes () {
   </Typography>
       </Stack>
       </CardContent>
-      <CardOverflow
-  sx={{
-    display: "flex",
-    gap: 1.5,
-    py: 1.5,
-    px: "var(--Card-padding)",
-    borderTop: "1px solid",
-    height: "60px",
-  }}
->
+      
   <Typography
-    startDecorator={<DescribtionOutlenedIcon />}
-    textColor="neutral.300"
-  >
+    textColor="neutral.300">
     {product.productDesc}
   </Typography>
-</CardOverflow>
- </Card>
+   <button className="product__btn">Buy Now</button>
+  </Card>
+  </Stack>
  </CssVarsProvider>
 );
 })
