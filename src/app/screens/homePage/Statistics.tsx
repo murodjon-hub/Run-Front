@@ -8,30 +8,30 @@ export default function Statistics () {
             <Container>
                 <Stack className="info">
                     <Stack className="static-box">
-                        <Box className= "static-num">12</Box>
-                        <Box className= "static-text">Restaurants</Box>
+                        <Box className= "static-num"><img src="/img/nike.png"></img></Box>
                     </Stack>
                     
-                    <Divider height="64" width="2" bg="#e3c08d"/>
+                    <Divider height="64" width="2" bg="#ffffffff"/>
 
                            <Stack className="static-box">
-                        <Box className= "static-num">7</Box>
-                        <Box className= "static-text">Experience</Box>
+                        <Box className= "static-num"><img src="/img/adidas.png"></img></Box>
                     </Stack>
 
-                     <Divider height="64" width="2" bg="#e3c08d"/>
+                     <Divider height="64" width="2" bg="#ffffffff"/>
 
                            <Stack className="static-box">
-                        <Box className= "static-num">50+</Box>
-                        <Box className= "static-text">Menu</Box>
+                        <Box className= "static-num"><img src="/img/puma.png"></img></Box>
                     </Stack>
                     
-                     <Divider height="64" width="2" bg="#e3c08d"/>
+                     <Divider height="64" width="2" bg="#ffffffff"/>
 
                            <Stack className="static-box">
-                        <Box className= "static-num">600+</Box>
-                        <Box className= "static-text">Clients</Box>
-                    </Stack>
+                           <Box className= "static-num"><img src="/img/new-balance.png"></img></Box>
+                           </Stack>
+                            <Divider height="64" width="2" bg="#ffffffff"/>
+                           <Stack className="static-box">
+                           <Box className= "static-num"><img src="/img/fila.png"></img></Box>
+                           </Stack>
                 </Stack>
             </Container>
         </div>

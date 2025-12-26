@@ -73,7 +73,7 @@ export default function PopularDishes () {
       </CardContent>
       
   <Typography
-    textColor="neutral.300">
+    textColor="##252E35">
     {product.productDesc}
   </Typography>
    <button className="product__btn">Buy Now</button>
