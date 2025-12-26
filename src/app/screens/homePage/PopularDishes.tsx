@@ -51,7 +51,7 @@ export default function PopularDishes () {
   <Typography
     level="h2"
     fontSize="lg"
-    textColor="#000000ff"
+    textColor="#252E35"
     mb={1}
   >
     {product.productName}
@@ -70,10 +70,9 @@ export default function PopularDishes () {
     />
   </Typography>
       </Stack>
-      </CardContent>
-      
+      </CardContent>  
   <Typography
-    textColor="##252E35">
+    textColor="#252E35">
     {product.productDesc}
   </Typography>
    <button className="product__btn">Buy Now</button>

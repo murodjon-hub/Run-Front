@@ -49,12 +49,12 @@ export default function NewDishes() {
                     </CardOverflow>
 
                     <CardOverflow variant="soft" className="product-detail">
-  <Stack className="info">
-    <Stack flexDirection="row" display={"flex"} alignContent={"space-around"}>
-      <Box ml="2px">
-         <Typography className={"title"}>{product.productName}</Typography>
-      </Box>
-      <Box ml="2px">
+                 <Stack className="info">
+                 <Stack flexDirection="row" display={"flex"} alignContent={"space-around"}>
+               <Box ml="2px">
+               <Typography className={"title"}>{product.productName}</Typography>
+              </Box>
+             <Box ml="2px">
          <Divider width="2" height="24" bg="#d9d9d9" />
       </Box>
       <Typography className={"price"}>${String(product.productPrice)}</Typography>
