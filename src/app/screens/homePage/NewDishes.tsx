@@ -12,7 +12,7 @@ import { createSelector } from "reselect";
 import { retrieveNewDishes, } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
-import { ProductCollection } from "../../../lib/enums/products.enum";
+import { ProductCollection, ProductSize } from "../../../lib/enums/products.enum";
 
 /* REDUX SLICE & SELECTOR */
 
@@ -27,48 +27,28 @@ export default function NewDishes() {
   return (
     <div className={"new-products-frame"}>
       <Container>
-        <Stack className={"main"}>
+       
           <Box className={"category-title"}>Fresh Menu</Box>
           <Stack className={"cards-frame"}>
             <CssVarsProvider>
               {newDishes.length !== 0 ? (
-              newDishes.map((product: Product) => {
+               newDishes.map((product: Product) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`
-                const sizeVolume = product.productCollection === ProductCollection.NIKE 
-                ? product.productVolume + "l"
-                : product.productSize + "size";
-
-
                 return (
-                  <Card key={product._id} variant="outlined" className={"card"}>
-                    <CardOverflow>
-                      <div className="product-sale">{sizeVolume}</div>
-                      <AspectRatio ratio="1">
-                        <img src={imagePath} alt="" />
-                      </AspectRatio>
-                    </CardOverflow>
+<Card className="product-card">
+    <div className="product-img">
+      <img src={imagePath} alt={product.productName} />
+    </div>
+ 
 
-                    <CardOverflow variant="soft" className="product-detail">
-                 <Stack className="info">
-                 <Stack flexDirection="row" display={"flex"} alignContent={"space-around"}>
-               <Box ml="2px">
-               <Typography className={"title"}>{product.productName}</Typography>
-              </Box>
-             <Box ml="2px">
-         <Divider width="2" height="24" bg="#d9d9d9" />
-      </Box>
-      <Typography className={"price"}>${String(product.productPrice)}</Typography>
-    </Stack>
-    <Stack>
-      <Typography className={"views"}>
-        {String(product.productViews)}
-        <VisibilityIcon sx={{ fontSize: 20, marginLeft: "5px" }} />
-      </Typography>
-    </Stack>
-  </Stack>
-</CardOverflow>
+  <div className="product-info">
+    <Typography className="name">{product.productName}</Typography>
+    <Typography className="price">${product.productPrice}</Typography>
+  </div>
+</Card>
 
-                  </Card>
+
+                  
                 );
               })
             ) : (
@@ -76,9 +56,10 @@ export default function NewDishes() {
             )}
             </CssVarsProvider>
           </Stack>
-        </Stack>
+
       </Container>
       
     </div>
+    
   );
 }

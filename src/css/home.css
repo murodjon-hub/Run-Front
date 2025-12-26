@@ -190,12 +190,13 @@ width: 150px;
   height: 605px;
   background: #f8f8ff;
   display: flex;
+  justify-content: right;
 }
 
-.homepage .main {
+.homepage .new-products-frame {
   margin-top: 45px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
 }
 
@@ -207,78 +208,53 @@ width: 150px;
   line-height: 43px;
 }
 
-.homepage .new-products-frame .main .cards-frame {
+.homepage .new-products-frame .cards-frame {
   width: 100%;
   flex-direction: row;
   justify-content: space-between;
+  gap: 30px;
 }
 
-.homepage .new-products-frame .main .card {
-  height: 335px;
-  width: 290px;
-  cursor: pointer;
-}
-
-.homepage .new-products-frame .product-sale {
-  position: absolute;
-  margin-top: 10px;
-  z-index: 100;
-  width: 90px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 21px;
-  color: #f8f8f8;
-}
-
-.homepage .new-products-frame .product-detail {
-  width: auto;
-  height: 49%;
-  display: flex;
-  justify-content: center;
-  margin-top: -12px;
-  border-top: 1px solid;
-  border-color: #f8f8f8;
-  background-color: #fafbfb;
-}
-
-.homepage .new-products-frame .product-detail .info {
-  width: 100%;
+.product-card {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  width: 260px;
+  height: 260px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
 
-.homepage .new-products-frame .product-detail .title {
-  font-weight: 500;
+/* ichki oq blok */
+
+
+/* rasm */
+.product-img img {
+  position: relative;
+  margin-top: -40px;
+  margin-left: 30px;
+  width: 160px;
+  
+}
+
+/* text pastda */
+.product-info {
   margin-right: 5px;
+  width: 260px;
 }
 
-.homepage .new-products-frame .product-detail .price {
-  margin-left: 10px;
-  width: 20px;
-  font-weight: 500;
+.product-info .name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #060606;
 }
 
-.homepage .new-products-frame .product-detail .divider {
-  margin: 0 10px 0 10px;
-  width: 2px;
-  background-color: #d9d9d9;
+.product-info .price {
+  font-weight: 800;
+  font-size: 16px;
 }
 
-.homepage .new-products-frame .product-detail .views {
-  display: flex;
-  align-items: center;
-  font-weight: 500;
-}
+
 .homepage .new-products-frame .no-data {
   width: 100%;
   height: 300px;

@@ -144,7 +144,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                             variant="contained"
                              className="signup-button" 
                              onClick={() => setSignupOpen(true)}
-                             >SING UP</Button>) : null}
+                             >SIGN UP</Button>) : null}
                     </Box>
                     
                 </Stack>
