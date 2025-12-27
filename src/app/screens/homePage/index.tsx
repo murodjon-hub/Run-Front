@@ -35,10 +35,9 @@ useEffect(() => {
  // Backend server data request => Data
 const product = new ProductService();
 product.getProducts(
- {   page: 1,
+ {  page: 1,
     limit: 4,
-    order: "productViews",
-    productCollection: ProductCollection.NIKE, 
+    order: "productViews", 
 } )
 .then(data => {
     setPopularDishes(data);
@@ -48,7 +47,7 @@ product.getProducts(
 
 product.getProducts(
  {   page: 1,
-    limit: 4,
+    limit: 6,
     order: "createdAt",
     // productCollection: ProductCollection.DISH, 
 } )

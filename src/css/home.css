@@ -136,7 +136,7 @@ width: 150px;
   left: -25px;
   width: 60px;
   height: 60px;
-  background-color: rgba(0, 0, 0, 0.95);
+  background-color: #252E35;
   color: #fff;
   border-radius: 50%;
 
@@ -185,73 +185,70 @@ width: 150px;
 }
 
 /*NEW DISHES*/
-.homepage .new-products-frame {
-  width: 100%;
-  height: 605px;
-  background: #f8f8ff;
-  display: flex;
-  justify-content: right;
-}
 
 .homepage .new-products-frame {
+   width: 100%;
+  height: 605px;
   margin-top: 45px;
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: center;
 }
 
 .homepage .new-products-frame .category-title {
-  font-family: "Dancing Script";
-  font-style: normal;
-  font-weight: 700;
+  color: #000;
+  text-align: center;
   font-size: 36px;
-  line-height: 43px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: 1.44px;
+  margin-bottom: 20px;
 }
 
 .homepage .new-products-frame .cards-frame {
   width: 100%;
+  display: flex;
   flex-direction: row;
+  flex-wrap: wrap;        
   justify-content: space-between;
-  gap: 30px;
+  row-gap: 70px;          
 }
 
 .product-card {
+  width: calc(33.333% - 20px); /* 3 ta card */
+  height: 160px;
   display: flex;
-  flex-direction: row;
-  width: 260px;
-  height: 260px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 30px 25px -20px rgba(0, 0, 0, 0.15);
 }
 
-/* ichki oq blok */
 
 
 /* rasm */
 .product-img img {
   position: relative;
-  margin-top: -40px;
-  margin-left: 30px;
-  width: 160px;
-  
+  width: 220px;
+  top: -60px;
+  left: -95px;
+  transform: rotate(-40deg);
 }
 
 /* text pastda */
-.product-info {
-  margin-right: 5px;
-  width: 260px;
-}
 
 .product-info .name {
   font-weight: 700;
   font-size: 15px;
-  color: #060606;
+  color: #000000;
 }
 
 .product-info .price {
+  margin-top: 5px;
   font-weight: 800;
   font-size: 16px;
+  color: #000000;
 }
 
 

@@ -28,27 +28,24 @@ export default function NewDishes() {
     <div className={"new-products-frame"}>
       <Container>
        
-          <Box className={"category-title"}>Fresh Menu</Box>
+          <Box className={"category-title"}>New products</Box>
           <Stack className={"cards-frame"}>
             <CssVarsProvider>
               {newDishes.length !== 0 ? (
                newDishes.map((product: Product) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`
                 return (
-<Card className="product-card">
-    <div className="product-img">
-      <img src={imagePath} alt={product.productName} />
-    </div>
- 
-
-  <div className="product-info">
-    <Typography className="name">{product.productName}</Typography>
-    <Typography className="price">${product.productPrice}</Typography>
-  </div>
-</Card>
-
-
-                  
+               <Card className="product-card">
+                <Stack display={"flex"} flexDirection={"row"}>
+               <Box className="product-img">
+               <img src={imagePath} alt={product.productName} />
+              </Box>
+            <Box className="product-info">
+            <Typography className="name">{product.productName}</Typography>
+            <Typography className="price">${product.productPrice}</Typography>
+             </Box>
+             </Stack>
+         </Card>               
                 );
               })
             ) : (
