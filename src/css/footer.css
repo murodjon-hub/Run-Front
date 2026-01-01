@@ -5,7 +5,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 34px;
-  color: #e3c08d;
+  color: #ffffff;
 }
 
 .sns-context {
@@ -23,7 +23,7 @@
   font-weight: 600;
   font-size: 24px;
   line-height: 34px;
-  color: #c5c8c9;
+  color: #ffffff;
 }
 
 .foot-category-link {
@@ -41,7 +41,7 @@
 }
 
 .foot-category-link a {
-  color: #e3c08d;
+  color: #ffffff;
   text-decoration: none;
   cursor: pointer;
 }
@@ -57,7 +57,7 @@
   font-weight: 700;
   font-size: 18px;
   line-height: 34px;
-  color: #c5c8c9;
+  color: #ffffff;
 }
 
 .find-us div {
@@ -67,7 +67,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 34px;
-  color: #e3c08d;
+  color: #ffffff;
 }
 
 .copyright-txt {
@@ -77,13 +77,13 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 34px;
-  color: #e3c08d;
+  color: #ffffff;
 }
 
 .foot-category-title:after {
   display: block;
   content: "";
-  border-bottom: solid 2px #d7b686;
+  border-bottom: solid 2px #ffffff;
   transform: scaleX(0);
   transition: transform 250ms ease-in-out;
   transform-origin: 0% 50%;
@@ -91,4 +91,9 @@
 
 .foot-category-title:hover:after {
   transform: scaleX(1);
+}
+.logo-footer {
+  margin-top: -45px;
+  margin-bottom: -45px;
+  margin-left: -40px;
 }

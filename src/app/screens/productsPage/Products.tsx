@@ -9,7 +9,6 @@ import PaginationItem from "@mui/material/PaginationItem";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Rowing } from "@mui/icons-material";
-
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import {setProducts} from "./slice";
@@ -45,9 +44,8 @@ const {setProducts} = actionDispatch(useDispatch());
 const { products } = useSelector(productsRetriever);
 const [productSearch, setProductSearch] = useState<ProductInquiry>({
    page: 1,
-    limit: 8,
+    limit: 12,
     order: "createdAt",
-    productCollection: ProductCollection.NIKE,
     search: "",
 });
 
@@ -102,9 +100,9 @@ const chooseDishHandler = (id: string) => {
 <div className={"products-frame"} >
  <Container>
     <Stack flexDirection={"column"} alignItems={"center"} className={"main-products"}>
-
+     <Box className={"category-title"}>Products</Box>
     <Stack className="head-card">
-        <Box className={"category-title"}>Burak Restaurant</Box>
+        
       <Box className="box-search"
       component="form"
       sx={{ '& > :not(style)': {  width: '25ch' } }}
@@ -118,8 +116,8 @@ const chooseDishHandler = (id: string) => {
   onKeyDown={(e) => {
     if(e.key === "Enter") searchProductHandler();
   }}
- 
   ></TextField>
+
             <Button className= "frame-btn-selected5" onClick={searchProductHandler}
               variant="contained">Search</Button></Box>
     </Box> 
@@ -151,7 +149,7 @@ const chooseDishHandler = (id: string) => {
              ? "primary" : "secondary"
           }
         >
-          <span>NIKE</span>
+          <img src="/img/nike.png"></img>
         </Button>
 
         <Button
@@ -162,7 +160,7 @@ const chooseDishHandler = (id: string) => {
              ? "primary" : "secondary"
           }
         >
-          <span>ADIDAS</span>
+          <img src="/img/adidas.png"></img>
         </Button>
 
         <Button
@@ -173,7 +171,7 @@ const chooseDishHandler = (id: string) => {
              ? "primary" : "secondary"
           }
         >
-          <span>PUMA</span>
+          <img src="/img/puma.png"></img>
         </Button>
 
         <Button
@@ -184,7 +182,7 @@ const chooseDishHandler = (id: string) => {
              ? "primary" : "secondary"
           }
         >
-          <span>NEW BALANCE</span>
+          <img src="/img/new-balance.png"></img>
         </Button>
 
         <Button
@@ -195,7 +193,7 @@ const chooseDishHandler = (id: string) => {
              ? "primary" : "secondary"
           }
         >
-          <span>FILA</span>
+          <img src="/img/fila.png"></img>
         </Button>
 
       </Box>
@@ -205,37 +203,18 @@ const chooseDishHandler = (id: string) => {
              {products.length !== 0 ? (
               products.map((product: Product) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`;
-                const sizeVolume = product.productCollection === ProductCollection.DIRINK 
-                ? product.productVolume + "liter" : 
-                  product.productSize + "size";
                 return (
                   <Stack key={product._id} className="card" 
                   onClick={() => chooseDishHandler(product._id)}>
                     
-                      <div className="product-sale">{sizeVolume}</div>
-                           
                       <Stack>
-                        <Box><img  className="shoppingcard" src="./img/shopping.svg"
-                        onClick={(e) => {
-                          onAdd({
-                            _id: product._id,
-                            quantity: 1,
-                            name: String (product.productName),
-                            price: Number(product.productPrice),
-                            image: String (product.productImages[0]),
-                          });
-                          e.stopPropagation();
-                        }}
-                        /></Box>
                         <Stack className="shoppingcard2">
-
                          <RemoveRedEyeIcon
                          sx={{
-                          color: product.productViews === 0 ? "gray" : "brown",
+                          color: product.productViews === 0 ? "gray" : "gray",
                          }} /> 
                          <Badge className="badge"
                          badgeContent={Number(product.productViews)}
-                         color="secondary"
                          >
                          </Badge>
 
@@ -245,13 +224,17 @@ const chooseDishHandler = (id: string) => {
                       
 
                     <Box className="product-detail">
+                          <Typography className={"collection"}>
+                            {product.productCollection}
+                          </Typography>
+                    </Box>
+                    <Box className="product-detail">
                           <Typography className={"title"}>
                             {product.productName}
                           </Typography>
                     </Box>
                     <Box className="price">
-                        <img src="./img/dollar.svg" alt="" />
-                        <p className="price-txt"> {Number(product.productPrice)}</p>
+                        <p className="price-txt"> ${Number(product.productPrice)}</p>
                     </Box>
                   </Stack>
                   
@@ -288,17 +271,6 @@ const chooseDishHandler = (id: string) => {
 
 
 </Container>
-
-
-<div  className="burak-branches">
-        <Box className={"category-title"}>Burak Branches</Box>
-        <Stack className="board">
-            <Box className={"box-card"}> <img src="./img/Rectangle 214.svg" alt="" /></Box>
-            <Box className={"box-card"}><img src="./img/Rectangle 493.svg" alt="" /></Box>
-            <Box className={"box-card"}><img src="./img/Rectangle 494.svg" alt="" /></Box>
-            <Box className={"box-card"}><img src="./img/Rectangle 495.svg" alt="" /></Box>
-        </Stack>
-        </div>
 
 <div className="adress">
    <Container>

@@ -39,10 +39,12 @@ export default function NewDishes() {
                 <Stack display={"flex"} flexDirection={"row"}>
                <Box className="product-img">
                <img src={imagePath} alt={product.productName} />
-              </Box>
+                </Box>
             <Box className="product-info">
+            <Typography className="collection">{product.productCollection}</Typography>
             <Typography className="name">{product.productName}</Typography>
             <Typography className="price">${product.productPrice}</Typography>
+            
              </Box>
              </Stack>
          </Card>               

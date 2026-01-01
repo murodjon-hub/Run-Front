@@ -37,10 +37,10 @@ export default function OtherNavbar(props: OtherNavbarProps) {
      return <div className="other-navbar">
         <Container className="navbar-conainer">
             <Stack className="menu">
-                <Box className={"hover-line"}>
+                <Box>
                     <NavLink to="/">
                     <img 
-                    className="brand-logo" src="/icons/burak.svg" />
+                    className="brand-logo" src="/icons/RunLogo.png" />
                     </NavLink>
                 </Box>
                 <Stack className="links">
@@ -79,7 +79,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                         <img className="user-avatar"
                          src={authMember?.memberImage 
                         ? `${serverApi}/${authMember?.memberImage}`
-                        :"/icons/default-user.svg"}
+                        :"/icons/profile2.png"}
                          aria-haspopup={"true"}
                          onClick={handleLogoutClick}
                         />)}

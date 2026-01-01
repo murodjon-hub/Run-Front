@@ -69,7 +69,7 @@ member.getTopUsers()
         <Statistics/>
         <NewDishes/>
         <Advertisement/>
-        <ActiveUsers/>
+        {/* <ActiveUsers/> */}
         <Events/>
     </div>
 }

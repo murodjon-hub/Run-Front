@@ -85,7 +85,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                         <img className="user-avatar"
                         src={authMember?.memberImage 
                             ? `${serverApi}/${authMember?.memberImage}`
-                            :"/icons/default-user.svg"}
+                            :"/icons/profile2.png"}
                         aria-haspopup={"true"}
                         onClick={handleLogoutClick}
                         />)}

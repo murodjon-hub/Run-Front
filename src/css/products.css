@@ -3,6 +3,7 @@
     height: auto;
 }
  .products-page .products-frame{
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -15,57 +16,52 @@
   width: 100%;
   height: auto;
   justify-content:right;
-  gap: 200px;
   margin-top: 20px;
   margin-bottom: 20px;
+}
+.products-page .products-frame  .frame-btn-selected5{
+  margin-left: 5px;
 }
 .products-page .products-frame .btn-box{
   width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: right;
-  gap: 5px;
+  gap: 7px;
 }
 
 
 
 .products-page .products-frame .btn-box2 {
-  margin-top: 20px;
+  
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 15px;
   align-items: flex-start;
 }
 
 .products-page .frame-btn-selected2,
 .frame-btn2 {
-  width: 60px;
-  height: 120px;
+  width: 100px;
+  height: 130px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* .products-page .frame-btn-selected2 {
-  background: #343434;
-}
 
-.products-page .frame-btn2 {
-  background: #d7b586;
-} */
 
-.products-page .frame-btn2 span,
-.frame-btn-selected2 span {
+
+.products-page .frame-btn2 img {
   display: inline-block;
   transform: rotate(-90deg);
+  width: 100px;
 }
-
 
 
 .products-page .products-frame .main-products .category-title {
-  font-family: "Dancing Script";
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
@@ -74,89 +70,50 @@
 
 
 .products-page .products-frame .cards-frame {
- 
   margin-top: 47px;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;           
   gap: 25px;               
   align-items: center;
-  justify-content: center;
+  margin-left: 50px;
   
 }
 
 
 
 .products-page .products-frame  .cards-frame .card {
-width: 215px;
+width: 245px;
 height: auto;
 cursor: pointer;
-border-radius: 0px 50px 0px 0px;
+border: #000000;
+
 }
 
-.products-page .products-frame  .cards-frame .card .shoppingcard {
-  position: absolute;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 160px;
-  opacity: 0;
-  width: 54px;
-  height: 36px;
-  margin-left: 75px;
-}
 
 .products-page .products-frame  .cards-frame .card .shoppingcard2 {
   position: absolute;
   z-index: 200;
-  margin-top: 255px;
-  margin-left: 175px;
+  margin-top: 370px;
+  margin-left: 190px;
   width: 30px;
   height: 30px;
   opacity: 0;
-}
-.products-page .products-frame  .cards-frame .card:hover img {
-opacity: 80%;
 }
 .products-page .products-frame  .cards-frame .card:hover .shoppingcard2{
 opacity: 100%;
 }
 
-.products-page .products-frame  .cards-frame .card:hover .shoppingcard{
-opacity: 100%;
-}
-.products-page .products-frame  .cards-frame .card .img{
-border-radius: 0px 50px 0px 0px;
-background: rgba(196, 196, 196, 1);
-width: 213px;
-height: 215px;
-z-index: 0;
+
+.products-page .products-frame .cards-frame .card .img {
+ position: relative;
+ background-color: #E6E6E6;
 }
 
-.products-page .products-frame .product-sale {
-  position: absolute;
-  margin-top: 10px;
-  margin-left: 10px;
-  z-index: 100;
-  width: 90px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 21px;
-  color: #f8f8f8;
-}
 
-.products-page .products-frame .product-detail .title{
-color: rgba(52, 52, 52, 1);
+.products-page .products-frame .product-detail .collection{
+color: #252E35;
+margin-top: 5px;
 font-family: Poppins;
 font-size: 20px;
 font-weight: 600;
@@ -164,21 +121,24 @@ line-height: 30px;
 letter-spacing: 0%;
 }
 
-.products-page .products-frame .price {
-  display: flex;
-  flex-direction: row;
-margin-top: -15px;
+.products-page .products-frame .product-detail .title{
+color: #7a7c7d;
+font-family: Poppins;
+font-size: 18px;
+font-weight: 400;
+line-height: 30px;
+letter-spacing: 0%;
 }
 
-.products-page .products-frame .price .price-txt {
-color: rgba(227, 192, 141, 1);
 
+.products-page .products-frame .price .price-txt {
+color: #252E35;
+margin-top: 2px;
 font-family: Poppins;
-font-size: 24px;
-font-weight: 600;
-line-height: 36px;
+font-size: 20px;
+font-weight: 700;
+line-height: 30px;
 letter-spacing: 0%;
-text-align: left;
 }
 
 /*BOARD*/

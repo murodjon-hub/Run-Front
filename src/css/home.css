@@ -139,7 +139,6 @@ width: 150px;
   background-color: #252E35;
   color: #fff;
   border-radius: 50%;
-
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.4px;
@@ -216,41 +215,66 @@ width: 150px;
   row-gap: 70px;          
 }
 
-.product-card {
-  width: calc(33.333% - 20px); /* 3 ta card */
-  height: 160px;
+.homepage .new-products-frame .cards-frame .product-card {
+  width: 30%;
+  gap: 40px;
+  height: 180px;
   display: flex;
   cursor: pointer;
   position: relative;
   box-shadow: 0 30px 25px -20px rgba(0, 0, 0, 0.15);
+  
 }
 
 
 
 /* rasm */
-.product-img img {
+.product-img {
   position: relative;
   width: 220px;
-  top: -60px;
-  left: -95px;
-  transform: rotate(-40deg);
+  height: 160px;
 }
+
+/* RASM */
+.product-img img {
+  top: -77px;
+  left: -106px;
+  position: relative;
+  width: 260px;
+  transform: rotate(-40deg);
+  z-index: 2;           
+}
+
 
 /* text pastda */
 
-.product-info .name {
+.homepage .new-products-frame .cards-frame .product-info  {
+  margin-top: 26px;
+  margin-left: -30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  
+  z-index: 8;
+}
+.homepage .new-products-frame .cards-frame .product-info .collection {
   font-weight: 700;
-  font-size: 15px;
-  color: #000000;
+  font-size: 22px;
+  color: #252E35;
 }
 
-.product-info .price {
-  margin-top: 5px;
-  font-weight: 800;
+.homepage .new-products-frame .cards-frame .product-info .name {
+  font-weight: 500;
   font-size: 16px;
-  color: #000000;
+  color: #252E35;
 }
 
+.homepage .new-products-frame .cards-frame .product-info .price {  
+  font-weight: 700;
+  font-size: 22px;
+  color: #252E35;
+  margin-top: 9px;
+}
 
 .homepage .new-products-frame .no-data {
   width: 100%;
@@ -377,10 +401,10 @@ width: 150px;
   height: 745px;
   background: #f8f8ff;
   display: flex;
+  margin-top: 30px;
 }
 
 .homepage .events-frame .category-title {
-  font-family: "Dancing Script";
   font-style: normal;
   font-weight: 700;
   font-size: 36px;

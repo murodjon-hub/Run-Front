@@ -35,9 +35,9 @@ export default function Events() {
             return (
               <SwiperSlide key={number} className={"events-info-frame"}>
                 <div className={"events-img"}>
-                  <img src={value.img} className={"events-img"} />
+                <img src={value.img} className={"events-img"} />
                 </div>
-                <Box className={"events-desc"}>
+                {/* <Box className={"events-desc"}>
                   <Box className={"events-bott"}>
                     <Box className={"bott-left"}>
                       <div className={"event-title-speaker"}>
@@ -62,7 +62,7 @@ export default function Events() {
                       </div>
                     </Box>
                   </Box>
-                </Box>
+                </Box> */}
               </SwiperSlide>
             );
           })}
