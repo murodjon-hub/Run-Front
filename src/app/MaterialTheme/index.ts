@@ -27,8 +27,8 @@ const light = {
 			main: '#E6E6E6',
 		},
 		text: {
-			primary: '#252E35',
-			secondary: '#ffffffff',
+			primary: '#000000ff',
+			secondary: '#000000ff',
 			dark: common.black,
 		},
 	},

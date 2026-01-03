@@ -26,6 +26,7 @@ import { CartItem } from "../../../lib/types/search";
 
 /* REDUX SLICE & SELECTOR */
 
+
 const actionDispatch = (dispatch: Dispatch) => ({
     setProducts: (data: Product[]) => dispatch(setProducts(data))
 });
@@ -51,6 +52,8 @@ const [productSearch, setProductSearch] = useState<ProductInquiry>({
 
 const [searchText, setSearchText] = useState<string>("");
 const navigate = useNavigate();
+const [likedProducts, setLikedProducts] = useState<Record<string, { liked: boolean; totalLikes: number }>>({});
+
 
 
 useEffect(() => {
@@ -66,6 +69,17 @@ useEffect(() => {
     setProductSearch({ ...productSearch });
   }
 }, [searchText]);
+
+useEffect(() => {
+  const initLikes: Record<string, { liked: boolean; totalLikes: number }> = {};
+  products.forEach(p => {
+    initLikes[p._id] = {
+      liked: false, // agar backend user like qilganini jo‘natadigan bo‘lsa, shu yerga qo‘shish mumkin
+      totalLikes: p.productLikes?.length ?? 0
+    };
+  });
+  setLikedProducts(initLikes);
+}, [products]);
 
 
 /* HANDLERS*/
@@ -95,6 +109,21 @@ const paginationHandler = (e: ChangeEvent<any>, value: number) => {
 const chooseDishHandler = (id: string) => {
   navigate(`/products/${id}`);
 }
+
+const toggleLikeHandler = async (productId: string) => {
+  try {
+    const product = new ProductService();
+    const result = await product.toggleLike(productId);
+
+    setLikedProducts(prev => ({
+      ...prev,
+      [productId]: { liked: result.liked, totalLikes: result.totalLikes }
+    }));
+  } catch (err) {
+    console.error(err);
+  }
+};
+
 
   return (
 <div className={"products-frame"} >
@@ -236,6 +265,21 @@ const chooseDishHandler = (id: string) => {
                     <Box className="price">
                         <p className="price-txt"> ${Number(product.productPrice)}</p>
                     </Box>
+                    <Box display="flex" alignItems="center" justifyContent="space-between" mt={1}>
+  <Button
+    variant="contained"
+    color={likedProducts[product._id]?.liked ? "secondary" : "primary"}
+    onClick={(e) => {
+      e.stopPropagation(); // click card nav ni to‘xtatadi
+      toggleLikeHandler(product._id);
+    }}
+  >
+    {likedProducts[product._id]?.liked ? "💖" : "🤍"}{" "}
+    {likedProducts[product._id]?.totalLikes ?? 0}
+  </Button>
+
+</Box>
+
                   </Stack>
                   
                   

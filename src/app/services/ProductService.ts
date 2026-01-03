@@ -39,6 +39,20 @@ class ProductService {
             throw err;
         }
     }
+    
+    public async toggleLike(productId: string): Promise<{ liked: boolean; totalLikes: number }> {
+    try {
+        const url = `${this.path}/product/${productId}/like`;
+        const result = await axios.post(url, {}, { withCredentials: true }); // cookie bilan auth
+        console.log("toggleLike:", result.data);
+
+        return result.data; // { liked: boolean, totalLikes: number }
+    } catch (err) {
+        console.log("Error, toggleLike:", err);
+        throw err;
+    }
+}
+
 }
 
 export default ProductService;
