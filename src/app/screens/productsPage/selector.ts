@@ -17,3 +17,4 @@ export const retrieveProducts = createSelector(
     selectProductsPage, 
     (ProductsPage) => ProductsPage.products
 );
+

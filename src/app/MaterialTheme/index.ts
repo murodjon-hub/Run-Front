@@ -19,12 +19,8 @@ const light = {
 			main: '#252E35',
 		},
 		secondary: {
-			contrastText: '#ffffffb0',
+			contrastText: '#000000b0',
 			main: '#accce4ff',
-		},
-		variant3: {
-			contrastText: '#ffffffb0',
-			main: '#E6E6E6',
 		},
 		text: {
 			primary: '#000000ff',

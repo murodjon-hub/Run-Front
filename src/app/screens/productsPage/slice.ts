@@ -20,10 +20,11 @@ const productsPageSlice = createSlice({
          setProducts: (state, action) => {
             state.products = action.payload;
         },
+
     }
 });
 
-export const {setRestaurant, setChosenProduct, setProducts} = 
+export const {setRestaurant, setChosenProduct, setProducts,} = 
 productsPageSlice.actions;
 
 const ProductsPageReducer = productsPageSlice.reducer;

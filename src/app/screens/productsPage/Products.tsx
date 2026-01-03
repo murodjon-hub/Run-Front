@@ -21,6 +21,10 @@ import { ProductCollection } from "../../../lib/enums/products.enum";
 import { serverApi } from "../../../lib/config";
 import { useNavigate } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
+import { useGlobals } from "../../hooks/useGlobals";
+import IconButton from "@mui/material/IconButton";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 
 
 
@@ -40,7 +44,6 @@ interface ProductsProps {
 }
 
 export default function Products(props: ProductsProps) {
-const {onAdd} = props;
 const {setProducts} = actionDispatch(useDispatch());
 const { products } = useSelector(productsRetriever);
 const [productSearch, setProductSearch] = useState<ProductInquiry>({
@@ -49,11 +52,10 @@ const [productSearch, setProductSearch] = useState<ProductInquiry>({
     order: "createdAt",
     search: "",
 });
-
+ const { authMember } = useGlobals(); // user info
 const [searchText, setSearchText] = useState<string>("");
 const navigate = useNavigate();
 const [likedProducts, setLikedProducts] = useState<Record<string, { liked: boolean; totalLikes: number }>>({});
-
 
 
 useEffect(() => {
@@ -70,16 +72,24 @@ useEffect(() => {
   }
 }, [searchText]);
 
+// INIT LIKES BASED ON CURRENT USER
 useEffect(() => {
-  const initLikes: Record<string, { liked: boolean; totalLikes: number }> = {};
-  products.forEach(p => {
-    initLikes[p._id] = {
-      liked: false, // agar backend user like qilganini jo‘natadigan bo‘lsa, shu yerga qo‘shish mumkin
-      totalLikes: p.productLikes?.length ?? 0
-    };
+  if (!products.length) return;
+  const currentUserId = authMember?._id;
+  setLikedProducts(prev => {
+    const newLikes: Record<string, { liked: boolean; totalLikes: number }> = {};
+    products.forEach(p => {
+      newLikes[p._id] = prev[p._id] || {
+        liked: p.productLikes?.some(id => id.toString() === currentUserId) ?? false,
+        totalLikes: p.productLikes?.length ?? 0
+      };
+    });
+    return newLikes;
   });
-  setLikedProducts(initLikes);
-}, [products]);
+}, [products, authMember]);
+
+
+
 
 
 /* HANDLERS*/
@@ -111,18 +121,25 @@ const chooseDishHandler = (id: string) => {
 }
 
 const toggleLikeHandler = async (productId: string) => {
-  try {
-    const product = new ProductService();
-    const result = await product.toggleLike(productId);
+  if (!authMember?._id) return;
 
-    setLikedProducts(prev => ({
-      ...prev,
-      [productId]: { liked: result.liked, totalLikes: result.totalLikes }
-    }));
-  } catch (err) {
-    console.error(err);
-  }
+  const productService = new ProductService();
+  const result = await productService.toggleLike(productId);
+
+  console.log("LIKE RESULT:", result);
+
+  setLikedProducts(prev => ({
+    ...prev,
+    [productId]: {
+      liked: result.liked,
+      totalLikes: result.totalLikes
+    }
+  }));
 };
+
+
+
+
 
 
   return (
@@ -134,7 +151,7 @@ const toggleLikeHandler = async (productId: string) => {
         
       <Box className="box-search"
       component="form"
-      sx={{ '& > :not(style)': {  width: '25ch' } }}
+      sx={{ '& > :not(style)': {  width: '34ch' } }}
       noValidate
       autoComplete="off"
     >
@@ -163,7 +180,12 @@ const toggleLikeHandler = async (productId: string) => {
               color= 
              {productSearch.order === "productViews" ? "primary" : "secondary"}
               onClick={() => searchOrderHandler("productViews")} >VIEWS</Button>
+      <Button variant="contained" 
+              color= 
+             {productSearch.order === "productLikes" ? "primary" : "secondary"}
+              onClick={() => searchOrderHandler("productLikes")} >LIKES</Button>
     </Box>  
+    
 
   </Stack>
 <Stack display={"flex"} flexDirection={"row"} gap={"20px"} >
@@ -238,24 +260,34 @@ const toggleLikeHandler = async (productId: string) => {
                     
                       <Stack>
                         <Stack className="shoppingcard2">
-                         <RemoveRedEyeIcon
-                         sx={{
-                          color: product.productViews === 0 ? "gray" : "gray",
-                         }} /> 
-                         <Badge className="badge"
-                         badgeContent={Number(product.productViews)}
-                         >
-                         </Badge>
-
+                         
                         </Stack>                        
                         <img className="img" src={imagePath} alt="" />
                         </Stack>
                       
 
-                    <Box className="product-detail">
+                    <Box className="product-detail2">
                           <Typography className={"collection"}>
                             {product.productCollection}
                           </Typography>
+                          <Stack direction="row" alignItems="center" spacing={0.5} mt={1}>
+  <IconButton className="icon"
+    onClick={(e) => {
+      e.stopPropagation(); // stop card click
+      toggleLikeHandler(product._id);
+    }}
+    disabled={!authMember?._id}
+    sx={{
+      color: likedProducts[product._id]?.liked ? "#dc004e" : "#1976d2",
+      padding: "6px",
+    }}
+  >
+    {likedProducts[product._id]?.liked ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+  </IconButton>
+  <Typography fontWeight={600} fontSize={14}>
+    {likedProducts[product._id]?.totalLikes ?? 0}
+  </Typography>
+</Stack>
                     </Box>
                     <Box className="product-detail">
                           <Typography className={"title"}>
@@ -264,22 +296,15 @@ const toggleLikeHandler = async (productId: string) => {
                     </Box>
                     <Box className="price">
                         <p className="price-txt"> ${Number(product.productPrice)}</p>
+                        <Box className="views">  <RemoveRedEyeIcon
+                         sx={{
+                          color: product.productViews === 0 ? "gray" : "gray",
+                         }} /> 
+                         <Badge 
+                         badgeContent={Number(product.productViews)}
+                         >
+                         </Badge></Box>
                     </Box>
-                    <Box display="flex" alignItems="center" justifyContent="space-between" mt={1}>
-  <Button
-    variant="contained"
-    color={likedProducts[product._id]?.liked ? "secondary" : "primary"}
-    onClick={(e) => {
-      e.stopPropagation(); // click card nav ni to‘xtatadi
-      toggleLikeHandler(product._id);
-    }}
-  >
-    {likedProducts[product._id]?.liked ? "💖" : "🤍"}{" "}
-    {likedProducts[product._id]?.totalLikes ?? 0}
-  </Button>
-
-</Box>
-
                   </Stack>
                   
                   

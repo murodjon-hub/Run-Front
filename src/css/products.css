@@ -10,7 +10,9 @@
   height: auto;
 }
 
+
 .products-page .products-frame .head-card{
+  margin-right: 30px;
   display: flex;
   flex-direction: row;
   width: 100%;
@@ -18,6 +20,7 @@
   justify-content:right;
   margin-top: 20px;
   margin-bottom: 20px;
+  
 }
 .products-page .products-frame  .frame-btn-selected5{
   margin-left: 5px;
@@ -28,11 +31,13 @@
   flex-direction: row;
   justify-content: right;
   gap: 7px;
+  margin-right: 50px;
 }
 
 
 
 .products-page .products-frame .btn-box2 {
+  margin-top: 45px;
   
   width: 100%;
   display: flex;
@@ -91,27 +96,23 @@ border: #000000;
 }
 
 
-.products-page .products-frame  .cards-frame .card .shoppingcard2 {
-  position: absolute;
-  z-index: 200;
-  margin-top: 370px;
-  margin-left: 190px;
-  width: 30px;
-  height: 30px;
-  opacity: 0;
-}
-.products-page .products-frame  .cards-frame .card:hover .shoppingcard2{
-opacity: 100%;
-}
-
 
 .products-page .products-frame .cards-frame .card .img {
  position: relative;
  background-color: #E6E6E6;
 }
 
+.products-page .products-frame .product-detail2 {
+  display: flex;
+  flex-direction: row;      /* gorizontal joylashuv */
+  justify-content: space-between; /* birinchi element chap, ikkinchisi o'ng */
+  align-items: center;      /* vertikal markazlash */
+}
 
-.products-page .products-frame .product-detail .collection{
+
+
+
+.products-page .products-frame .product-detail2 .collection{
 color: #252E35;
 margin-top: 5px;
 font-family: Poppins;
@@ -130,6 +131,12 @@ line-height: 30px;
 letter-spacing: 0%;
 }
 
+.products-page .products-frame .price {
+  display: flex;
+  flex-direction: row;      /* gorizontal joylashuv */
+  justify-content: space-between; /* birinchi element chap, ikkinchisi o'ng */
+  align-items: center;      /* vertikal markazlash */
+}
 
 .products-page .products-frame .price .price-txt {
 color: #252E35;
@@ -141,42 +148,14 @@ line-height: 30px;
 letter-spacing: 0%;
 }
 
-/*BOARD*/
-.burak-branches {
-  margin-top: 67px;
-  display: flex;
-  flex-direction: column; 
-  align-items: center;
-  width: 100%;
-  height: 630px;
-  background: rgba(13, 21, 24, 1);
+.products-page .products-frame  .cards-frame .card .views{
+
+  opacity: 0;
+}
+.products-page .products-frame  .cards-frame .card:hover .views{
+opacity: 100%;
 }
 
-.burak-branches .category-title {
-  margin-top: 84px;
-  color: rgba(227, 192, 141, 1);
-  font-family: Roboto;
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 42px;
-  text-align: left;
-}
-
-.burak-branches .board {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-}
-
-.burak-branches .board .box-card {
-border-radius: 20px;
-box-shadow: 0px 0px 22px 0px rgb(104, 104, 104);
-background: rgba(13, 21, 24, 1);
-  margin-top: 70px;
-  width: 238.07px;
-  height: 331.69px;
-}
 
 /*ADRESS*/
 
