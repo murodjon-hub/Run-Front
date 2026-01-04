@@ -1,5 +1,5 @@
 import React, { ChangeEvent, useEffect, useState } from "react";
-import { Box, Button, Container, CssVarsProvider, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Container,  Stack, TextField, Typography } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -25,6 +25,11 @@ import { useGlobals } from "../../hooks/useGlobals";
 import IconButton from "@mui/material/IconButton";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+
+import { CssVarsProvider } from "@mui/joy/styles";
+
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 
 
@@ -155,7 +160,7 @@ const toggleLikeHandler = async (productId: string) => {
       noValidate
       autoComplete="off"
     >
-<Box display={"flex"} flexDirection={"row"}>      
+<  Box display={"flex"} flexDirection={"row"}>      
   <TextField id="outlined-basic" label="Search"  variant="outlined" 
   type={"search"} value={searchText} 
   onChange={(e) => setSearchText(e.target.value)}
@@ -168,24 +173,26 @@ const toggleLikeHandler = async (productId: string) => {
               variant="contained">Search</Button></Box>
     </Box> 
     </Stack>
-      <Box className="btn-box">
-      <Button color= {productSearch.order === "createdAt" ? "primary" : "secondary"}
-              onClick={() => searchOrderHandler("createdAt")}
-              variant="contained" 
-      >NEW</Button>
-      <Button  variant="contained" 
-              color= {productSearch.order === "productPrice" ? "primary" : "secondary"}
-              onClick={() => searchOrderHandler("productPrice")}>PRICE</Button>
-      <Button variant="contained" 
-              color= 
-             {productSearch.order === "productViews" ? "primary" : "secondary"}
-              onClick={() => searchOrderHandler("productViews")} >VIEWS</Button>
-      <Button variant="contained" 
-              color= 
-             {productSearch.order === "productLikes" ? "primary" : "secondary"}
-              onClick={() => searchOrderHandler("productLikes")} >LIKES</Button>
-    </Box>  
-    
+   <Box>
+  {[
+    { label: "NEW", value: "createdAt" },
+    { label: "PRICE", value: "productPrice" },
+    { label: "VIEWS", value: "productViews" },
+    { label: "LIKES", value: "productLikes" },
+  ].map((item) => (
+    <FormControlLabel
+      key={item.value}
+      control={
+        <Checkbox
+          checked={productSearch.order === item.value}
+          onChange={() => searchOrderHandler(item.value)}
+        />
+      }
+      label={item.label}
+    />
+  ))}
+   </Box>
+
 
   </Stack>
 <Stack display={"flex"} flexDirection={"row"} gap={"20px"} >

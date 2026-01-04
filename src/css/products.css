@@ -25,20 +25,11 @@
 .products-page .products-frame  .frame-btn-selected5{
   margin-left: 5px;
 }
-.products-page .products-frame .btn-box{
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: right;
-  gap: 7px;
-  margin-right: 50px;
-}
 
 
 
 .products-page .products-frame .btn-box2 {
   margin-top: 45px;
-  
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -80,7 +71,7 @@
   flex-direction: row;
   flex-wrap: wrap;           
   gap: 25px;               
-  align-items: center;
+  align-content: flex-start;
   margin-left: 50px;
   
 }
