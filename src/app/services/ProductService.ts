@@ -1,3 +1,4 @@
+// ProductService.ts (like qo'shilgan)
 import axios from "axios";
 import { serverApi } from "../../lib/config";
 import { Product, ProductInquiry } from "../../lib/types/product";
@@ -15,9 +16,7 @@ class ProductService {
             if(input.productCollection) url += `&productCollection=${input.productCollection}`;
             if(input.search) url += `&search=${input.search}`;
 
-            const result = await axios.get(url);
-            console.log("getProducts:", result);
-
+            const result = await axios.get(url, { withCredentials: true });
             return result.data;
         } catch(err){
             console.log("Error, getProducts:", err);
@@ -27,32 +26,26 @@ class ProductService {
 
     public async getProduct(productId: string):Promise<Product> {
         try{
-            const url = `${this.path}/product/${productId}`
-            const result = await axios.get(url, {withCredentials: true});
-
-        console.log("getProduct:", result);
-
-        return result.data;
-
+            const url = `${this.path}/product/${productId}`;
+            const result = await axios.get(url, { withCredentials: true });
+            return result.data;
         } catch(err){
             console.log("Error, getProduct:", err);
             throw err;
         }
     }
-    
-    public async toggleLike(productId: string): Promise<{ liked: boolean; totalLikes: number }> {
-    try {
-        const url = `${this.path}/product/${productId}/like`;
-        const result = await axios.post(url, {}, { withCredentials: true }); // cookie bilan auth
-        console.log("toggleLike:", result.data);
 
-        return result.data; // { liked: boolean, totalLikes: number }
-    } catch (err) {
-        console.log("Error, toggleLike:", err);
-        throw err;
+    // 🔹 Toggle Like for product
+    public async toggleLike(productId: string): Promise<boolean> {
+        try {
+            const url = `${this.path}/product/${productId}/like`;
+            const result = await axios.post(url, {}, { withCredentials: true });
+            return result.data.isLiked;
+        } catch(err) {
+            console.log("Error, toggleLike:", err);
+            throw err;
+        }
     }
-}
-
 }
 
 export default ProductService;

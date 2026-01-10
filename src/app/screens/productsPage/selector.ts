@@ -17,4 +17,14 @@ export const retrieveProducts = createSelector(
     selectProductsPage, 
     (ProductsPage) => ProductsPage.products
 );
+export const retrieveProductsWithLikes = createSelector(
+  selectProductsPage,
+  (productsPage) => productsPage.products
+);
+
+export const retrieveChosenProductWithLikes = createSelector(
+  selectProductsPage,
+  (productsPage) => productsPage.chosenProduct
+);
+
 

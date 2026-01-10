@@ -12,7 +12,8 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViews: number;
-  productLikes?: string[];
+  productLikes?: number;
+  isLiked?: boolean; 
   createdAt: Date;
   updatedAt: Date;
 }
