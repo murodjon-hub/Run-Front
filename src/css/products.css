@@ -4,6 +4,7 @@
 }
  .products-page .products-frame{
   margin-top: 30px;
+  margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   width: 100%;
