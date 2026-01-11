@@ -1,4 +1,4 @@
-import { ProductCollection, ProductSize, ProductStatus } from "../enums/products.enum";
+import { ProductCollection,  ProductSizes,  ProductStatus } from "../enums/products.enum";
 
 export interface Product {
   _id: string;
@@ -7,8 +7,7 @@ export interface Product {
   productName: string;
   productPrice: number;
   productLeftCount: number;
-  productSize: ProductSize;
-  productVolume: number;
+  productSizes: ProductSizes[];
   productDesc?: string;
   productImages: string[];
   productViews: number;

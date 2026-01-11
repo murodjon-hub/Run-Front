@@ -156,7 +156,7 @@ export default function Products({ onAdd }: ProductsProps) {
                   onChange={(e) => setSearchText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && searchProductHandler()}
                 />
-                <Button variant="contained" onClick={searchProductHandler}>
+                <Button className="frame-btn-selected5" variant="contained" onClick={searchProductHandler}>
                   Search
                 </Button>
               </Box>
@@ -304,4 +304,5 @@ export default function Products({ onAdd }: ProductsProps) {
     </div>
   );
 }
+
 

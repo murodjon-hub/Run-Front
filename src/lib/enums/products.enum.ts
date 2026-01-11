@@ -1,4 +1,4 @@
-export enum ProductSize {
+export enum ProductSizes {
     EXTRASMALL = "260",
     SMALL = "265",
     NORMAL = "270",

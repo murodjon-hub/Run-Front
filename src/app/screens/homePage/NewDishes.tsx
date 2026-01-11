@@ -12,7 +12,7 @@ import { createSelector } from "reselect";
 import { retrieveNewDishes, } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
-import { ProductCollection, ProductSize } from "../../../lib/enums/products.enum";
+import { ProductCollection, ProductSizes } from "../../../lib/enums/products.enum";
 
 /* REDUX SLICE & SELECTOR */
 

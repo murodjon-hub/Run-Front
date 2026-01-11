@@ -4,11 +4,11 @@
 }
  .products-page .products-frame{
   margin-top: 30px;
-  margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: auto;
+  margin-bottom: 30px;
 }
 
 
@@ -16,11 +16,11 @@
   margin-right: 30px;
   display: flex;
   flex-direction: row;
+  gap: 10px;
   width: 100%;
   height: auto;
   justify-content:right;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   
 }
 .products-page .products-frame  .frame-btn-selected5{
@@ -217,7 +217,7 @@ text-align: center;
 .products-page .chosen-product .chosen-product-info {
   padding: 30px 40px;
   width: 49%;
-  height: 480px;
+  height: 580px;
   display: flex;
   background: #ffffff;
   box-shadow: 9px 13px 14px 5px rgba(0, 0, 0, 0.25),
@@ -314,24 +314,8 @@ text-align: center;
   color: #000000;
 }
 
-.products-page .chosen-product .button-box {
-  width: 100%;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.products-page .chosen-product .button-box button {
-  width: 230px;
-  height: 44px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 22px;
-  color: #f8f8ff;
-}
+
 
 .products-page .chosen-product .title {
   font-family: "Dancing Script";

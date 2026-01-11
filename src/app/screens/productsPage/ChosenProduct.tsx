@@ -1,132 +1,178 @@
-import React, { useEffect } from "react";
-import { Container, Stack, Box } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Container, Stack, Box, Button } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
-import Divider from "../../components/divider";
-import Button from "@mui/material/Button";
 import Rating from "@mui/material/Rating";
+import Divider from "../../components/divider";
 import "swiper/css";
-import "swiper/css/free-mode";
 import "swiper/css/navigation";
-import "swiper/css/thumbs";
 import { FreeMode, Navigation, Thumbs } from "swiper";
 
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import {setChosenProduct, setRestaurant} from "./slice";
-import { Product } from "../../../lib/types/product";
-import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveChosenProduct, retrieveRestaurant } from "./selector";
 import { useParams } from "react-router-dom";
+
+import { setChosenProduct, setRestaurant } from "./slice";
+import { retrieveChosenProduct, retrieveRestaurant } from "./selector";
+
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
-import { Member } from "../../../lib/types/member";
-import { serverApi } from "../../../lib/config";
-import { CartItem } from "../../../lib/types/search";
 
-/* REDUX SLICE & SELECTOR */
+import { Product } from "../../../lib/types/product";
+import { Member } from "../../../lib/types/member";
+import { CartItem } from "../../../lib/types/search";
+import { ProductSizes } from "../../../lib/enums/products.enum";
+import { serverApi } from "../../../lib/config";
+
+/* REDUX */
 
 const actionDispatch = (dispatch: Dispatch) => ({
-    setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
-    setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
+  setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
+  setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
 });
 
-const  chosenProductRetriever = createSelector(
-    retrieveChosenProduct, 
-    ( chosenProduct ) => ({ chosenProduct }));
+const chosenProductRetriever = createSelector(
+  retrieveChosenProduct,
+  (chosenProduct) => ({ chosenProduct })
+);
 
-    const  restaurantRetriever = createSelector(
-    retrieveRestaurant, 
-    ( restaurant ) => ({ restaurant, }));
+const restaurantRetriever = createSelector(
+  retrieveRestaurant,
+  (restaurant) => ({ restaurant })
+);
 
 interface ChosenProductProps {
   onAdd: (item: CartItem) => void;
 }
 
-export default function ChosenProduct(props: ChosenProductProps) {
-  const {productId} = useParams<{ productId: string}>();
-  const {onAdd} = props;
-  const {setRestaurant, setChosenProduct} = actionDispatch(useDispatch());
+export default function ChosenProduct({ onAdd }: ChosenProductProps) {
+  const { productId } = useParams<{ productId: string }>();
+  const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
+
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { restaurant } = useSelector(restaurantRetriever);
 
-  useEffect(() => {
-    const product = new ProductService();
-    product.getProduct(productId!)
-    .then(data => setChosenProduct(data))
-    .catch((err) => console.log(err));
+  const [selectedSize, setSelectedSize] =
+    useState<ProductSizes | null>(null);
 
-    const member = new MemberService();
-    member.getRestaurant()
-    .then(data => setRestaurant(data))
-    .catch((err) => console.log(err))
-  }, []);
-if(!chosenProduct) return null;
+  useEffect(() => {
+    if (!productId) return;
+
+    new ProductService()
+      .getProduct(productId)
+      .then(setChosenProduct)
+      .catch(console.log);
+
+    new MemberService()
+      .getRestaurant()
+      .then(setRestaurant)
+      .catch(console.log);
+  }, [productId]);
+
+  if (!chosenProduct) return null;
+
   return (
     <div className={"chosen-product"}>
       <Box className={"title"}>Product Detail</Box>
+
       <Container className={"product-container"}>
+        {/* SLIDER */}
         <Stack className={"chosen-product-slider"}>
           <Swiper
-            loop={true}
+            loop
             spaceBetween={10}
-            navigation={true}
+            navigation
             modules={[FreeMode, Navigation, Thumbs]}
             className="swiper-area"
           >
-            {(chosenProduct?.productImages as string[]).map((ele, index) => {
-          const imagePath = `${serverApi}/${ele}`;
-    return (
-    <SwiperSlide key={index}>
-      <img className="slider-image" src={imagePath} />
-    </SwiperSlide>
-  );
-})}
-
+            {chosenProduct.productImages.map((img, idx) => (
+              <SwiperSlide key={idx}>
+                <img
+                  className="slider-image"
+                  src={`${serverApi}/${img}`}
+                  alt={chosenProduct.productName}
+                />
+              </SwiperSlide>
+            ))}
           </Swiper>
         </Stack>
+
+        {/* INFO */}
         <Stack className={"chosen-product-info"}>
           <Box className={"info-box"}>
-            <strong className={"product-name"}>{chosenProduct?.productName}</strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
+            <strong className={"product-name"}>
+              {chosenProduct.productName}
+            </strong>
+
+            <span className={"resto-name"}>
+              {restaurant?.memberNick}
+            </span>
+            <span className={"resto-name"}>
+              {restaurant?.memberPhone}
+            </span>
+
             <Box className={"rating-box"}>
-              <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
+              <Rating defaultValue={2.5} precision={0.5} />
               <div className={"evaluation-box"}>
                 <div className={"product-view"}>
                   <RemoveRedEyeIcon sx={{ mr: "10px" }} />
-                  <span>{Number(chosenProduct?.productViews)}</span>
-
+                  <span>{chosenProduct.productViews}</span>
                 </div>
               </div>
             </Box>
+
             <p className={"product-desc"}>
-              {chosenProduct?.productDesc 
-              ? chosenProduct?.productDesc
-              : "No Describtion"}</p>
+              {chosenProduct.productDesc ?? "No Description"}
+            </p>
+
             <Divider height="1" width="100%" bg="#000000" />
+
             <div className={"product-price"}>
               <span>Price:</span>
-              <span>${Number(chosenProduct?.productPrice)}</span>
+              <span>${chosenProduct.productPrice}</span>
             </div>
-            <div className={"button-box"}>
-              <Button
-               onClick={(e) => {
-                          onAdd({
-                            _id: chosenProduct._id,
-                            quantity: 1,
-                            name: String (chosenProduct.productName),
-                            price: Number(chosenProduct.productPrice),
-                            image: String (chosenProduct.productImages[0]),
-                          });
-                          e.stopPropagation();
-                        }}
-              variant="contained">Add To Basket</Button>
-            </div>
+
+            {/* SIZE */}
+            {Array.isArray(chosenProduct.productSizes) && (
+              <div className="size-selector">
+                <span>Select size:</span>
+                <div className="sizes">
+                  {chosenProduct.productSizes.map((size) => (
+                    <Button variant="contained"
+                      key={size}
+                      className={`size-btn ${
+                        selectedSize === size ? "active" : ""
+                      }`}
+                      onClick={() => setSelectedSize(size)}
+                    >
+                      {size}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <Button className="add-card"
+              variant="contained"
+              disabled={!selectedSize}
+              onClick={() =>
+                onAdd({
+                  _id: chosenProduct._id,
+                  name: chosenProduct.productName,
+                  price: chosenProduct.productPrice,
+                  image: chosenProduct.productImages[0],
+                  quantity: 1,
+                  size: selectedSize!,
+                })
+              }
+            >
+              Add To Basket
+            </Button>
           </Box>
         </Stack>
       </Container>
     </div>
   );
 }
+
