@@ -102,14 +102,11 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
         <Stack className={"chosen-product-info"}>
           <Box className={"info-box"}>
             <strong className={"product-name"}>
-              {chosenProduct.productName}
+              {chosenProduct.productCollection}
             </strong>
 
             <span className={"resto-name"}>
-              {restaurant?.memberNick}
-            </span>
-            <span className={"resto-name"}>
-              {restaurant?.memberPhone}
+              {chosenProduct.productName}
             </span>
 
             <Box className={"rating-box"}>
@@ -125,8 +122,6 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
             <p className={"product-desc"}>
               {chosenProduct.productDesc ?? "No Description"}
             </p>
-
-            <Divider height="1" width="100%" bg="#000000" />
 
             <div className={"product-price"}>
               <span>Price:</span>
