@@ -26,28 +26,36 @@ export default function FinishedOrders() {
             <Box key={order._id} className="order-main-box">
               <Box className="order-box-scroll">
                {order.orderItems?.map((item: OrderItem) => {
-                    const product: Product = order.productData.filter(
-                      (ele: Product) => item.productId === ele._id
-                    )[0];
-                    const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  return (
-                    <Box key={item._id} className="orders-name-price">
-                      <img
-                        src={imagePath}
-                        className="order-dish-img"
-                      />
-                      <p className={"title-dish"}>{product.productName}</p>
-                      <Box className="price-box">
-                        <p>${item.itemPrice}</p>
-                        <img src={"/icons/close.svg"} />
-                        <p>{item.itemQuantity}</p>
-                        <img src={"/icons/pause.svg"} />
-                        <p style={{ marginLeft: "15px" }}>$
-                          {item.itemQuantity * item.itemPrice}</p>
-                      </Box>
-                    </Box>
-                  );
-                })}
+  const product = order.productData?.find(
+    (ele: Product) => ele._id === item.productId
+  );
+
+  if (!product) return null; // ⛔ MUHIM HIMOYA
+
+  const imagePath = product.productImages?.[0]
+    ? `${serverApi}/${product.productImages[0]}`
+    : "/icons/noimage-list.svg";
+
+  return (
+    <Box key={item._id} className="orders-name-price">
+      <img
+        src={imagePath}
+        className="order-dish-img"
+      />
+      <p className="title-dish">{product.productName}</p>
+      <Box className="price-box">
+        <p>${item.itemPrice}</p>
+        <img src={"/icons/close.svg"} />
+        <p>{item.itemQuantity}</p>
+        <img src={"/icons/pause.svg"} />
+        <p style={{ marginLeft: "15px" }}>
+          ${item.itemQuantity * item.itemPrice}
+        </p>
+      </Box>
+    </Box>
+  );
+})}
+
               </Box> 
         <Box className="total-price-box">
           <Box className="box-total">

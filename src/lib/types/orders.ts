@@ -1,5 +1,6 @@
 
 import { OrderStatus } from "../enums/order.enum";
+import { ProductSizes } from "../enums/products.enum";
 import { Product } from "./product";
 
 export interface OrderItemInput {

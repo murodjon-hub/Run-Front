@@ -1,85 +1,122 @@
-import { Box, Stack } from "@mui/material";
+import React from "react";
+import { Box, Container, Stack } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore, { Autoplay, Navigation, Pagination } from "swiper";
-import { plans } from "../../../lib/data/plans";
+import StarIcon from "@mui/icons-material/Star";
 
+// Import Swiper styles
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+
+// Initialize Swiper modules
 SwiperCore.use([Autoplay, Navigation, Pagination]);
 
-export default function Events() {
+interface SneakerReview {
+  img: string;
+  name: string;
+  role: string;
+  desc: string;
+  rating: number;
+}
+
+const sneakerReviews: SneakerReview[] = [
+  {
+    img: "/img/beauty-delicate-woman-smelling-spring-flowers (1).jpg",
+    name: "Alexandra Rivera",
+    role: "Verified Buyer",
+    desc: "The comfort on these is next level. I've been wearing them for my daily runs and the cushioning is still as responsive as day one. Best drop of the year!",
+    rating: 5,
+  },
+  {
+    img: "/img/front-view-young-man-posing-indoors.jpg",
+    name: "Jordan Smith",
+    role: "Collector",
+    desc: "Materials are premium. The leather quality on the toe box is insane. Definitely a must-have for any serious collector. Shipping was lightning fast too.",
+    rating: 5,
+  },
+  {
+    img: "/img/happy-woman-pink-turtleneck.jpg",
+    name: "Casey V.",
+    role: "Streetwear Enthusiast",
+    desc: "Style meets performance. These look just as good with a suit as they do with joggers. Already thinking about copping the other colorway.",
+    rating: 4,
+  },
+];
+
+export default function SneakerReviews() {
   return (
-    <div className={"events-frame"}>
-      <Stack className={"events-main"}>
-        <Box className={"events-text"}>
-          <span className={"category-title"}>Events</span>
-        </Box>
+    <div className={"reviews-frame"}>
+      <Container>
+        <Stack className={"reviews-main"}>
+          <Box className={"reviews-text"}>
+            <h2 className={"category-title"}>
+              REAL <span>FEEDBACK</span>
+            </h2>
+          </Box>
 
-        <Swiper
-          className={"events-info swiper-wrapper"}
-          slidesPerView={"auto"}
-          centeredSlides={true}
-          spaceBetween={30}
-          navigation={{
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-          }}
-          pagination={{
-            el: ".swiper-pagination",
-            clickable: true,
-          }}
-          autoplay={{
-            delay: 2000,
-            disableOnInteraction: true,
-          }}
-        >
-          {plans.map((value, number) => {
-            return (
-              <SwiperSlide key={number} className={"events-info-frame"}>
-                <div className={"events-img"}>
-                <img src={value.img} className={"events-img"} />
-                </div>
-                {/* <Box className={"events-desc"}>
-                  <Box className={"events-bott"}>
-                    <Box className={"bott-left"}>
-                      <div className={"event-title-speaker"}>
-                        <strong>{value.title}</strong>
-                        <div className={"event-organizator"}>
-                          <img src={"/icons/speaker.svg"} />
-                          <p className={"spec-text-author"}>{value.author}</p>
-                        </div>
-                      </div>
-
-                      <p className={"text-desc"}> {value.desc} </p>
-
-                      <div className={"bott-info"}>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/calendar.svg"} />
-                          {value.date}
-                        </div>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/location.svg"} />
-                          {value.location}
-                        </div>
-                      </div>
+          <Swiper
+            className={"reviews-info"}
+            slidesPerView={"auto"}
+            centeredSlides={true}
+            spaceBetween={30}
+            navigation={{
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            }}
+            pagination={{
+              el: ".swiper-pagination",
+              clickable: true,
+            }}
+            autoplay={{
+              delay: 4000,
+              disableOnInteraction: false,
+            }}
+            breakpoints={{
+              320: { slidesPerView: 1, spaceBetween: 20 },
+              768: { slidesPerView: "auto", spaceBetween: 30 }
+            }}
+          >
+            {sneakerReviews.map((value, index) => {
+              return (
+                <SwiperSlide key={index} className={"reviews-info-frame"}>
+                  <Box>
+                    <Box className={"rating-stars"}>
+                      {[...Array(5)].map((_, i) => (
+                        <StarIcon 
+                          key={i} 
+                          style={{ color: i < value.rating ? "#ff4d00" : "#333" }} 
+                        />
+                      ))}
+                    </Box>
+                    <p className={"text-desc"}>{value.desc}</p>
+                  </Box>
+                  
+                  <Box className={"review-user-info"}>
+                    <img src={value.img} className={"reviews-img"} alt={value.name} />
+                    <Box className={"user-details"}>
+                      <p className={"user-name"}>{value.name}</p>
+                      <p className={"user-role"}>{value.role}</p>
                     </Box>
                   </Box>
-                </Box> */}
-              </SwiperSlide>
-            );
-          })}
-        </Swiper>
-        <Box className={"prev-next-frame"}>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-prev"}
-          />
-          <div className={"dot-frame-pagination swiper-pagination"}></div>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-next"}
-            style={{ transform: "rotate(-180deg)" }}
-          />
-        </Box>
-      </Stack>
+                </SwiperSlide>
+              );
+            })}
+          </Swiper>
+
+          <Box className={"prev-next-frame"}>
+            <Box className={"swiper-button-prev"}>
+              <img src={"/icons/back.png"} alt="prev" />
+            </Box>
+            <div className={"dot-frame-pagination swiper-pagination"}></div>
+            <Box className={"swiper-button-next"}>
+              <img src={"/icons/next.png"} alt="next" />
+            </Box>
+          </Box>
+        </Stack>
+      </Container>
     </div>
   );
 }
+
+
