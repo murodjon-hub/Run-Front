@@ -11,30 +11,18 @@
 }
 
 
-/**USERCARD**/
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-:root {
-  --card-bg: #ffffff;
-  --text-main: #1a1a1a;
-  --text-muted: #71717a;
-  --border-radius: 24px;
-  --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
 .order-page .order-right {
   width: auto;
   height: auto;
 }
 
+
 /* Main Card Container */
 .order-page .order-right .user-card {
   margin-top: 40px;
-  width: 320px; /* Slightly narrower for the modern look */
+  width: 320px; 
   height: auto;
-  padding: 16px; /* Inner padding for the "frame" look */
+  padding: 16px; 
   display: flex;
   flex-direction: column;
   background: var(--card-bg);
@@ -46,8 +34,8 @@
 
 /* Profile Image Section (Large & Rounded) */
 .order-page .order-right .user-card .user-card-img {
-  width: 100%; /* Takes full width of the card padding */
-  height: 240px; /* Taller, rectangular with rounded corners like the image */
+  width: 100%; 
+  height: 240px; 
   border-radius: 18px;
   object-fit: cover;
   margin: 0 0 20px 0;
@@ -64,8 +52,8 @@
 
 .order-page .order-right .user-card .user-card-icon {
   position: absolute;
-  top: -230px; /* Positioned near the top of the image */
-  right: -135px; /* Adjusted for the new card width */
+  top: -230px; 
+  right: -135px; 
   width: 28px;
   height: 28px;
   background: rgba(255, 255, 255, 0.9);
@@ -86,7 +74,7 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
-  text-align: left; /* Left aligned like the reference */
+  text-align: left; 
   margin: 0 0 4px 12px;
   display: flex;
   align-items: center;
@@ -223,7 +211,7 @@
 
 /* Row for Date and CVV */
 .order-page .order-right .payment-card > div[display="flex"] {
-  gap: 12px !important; /* Tighter gap for modern look */
+  gap: 12px !important; 
   margin-bottom: 0;
 }
 
@@ -242,166 +230,176 @@
 }
 
 
-/* === MAIN OUTER CARD === */
-/* 
-   Modern Minimalist Order Card Redesign
-   - Clean, high-fidelity layout
-   - Professional monochromatic palette
-   - Sophisticated spacing and athletic typography
-   - Maintains original class names for logic compatibility
-*/
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* Order Main Box - Clean Card Design */
 
-:root {
-  --nike-black: #111111;
-  --nike-white: #ffffff;
-  --nike-grey-100: #f5f5f5;
-  --nike-grey-200: #e5e5e5;
-  --nike-grey-400: #707072;
-  --nike-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --border-radius: 24px;
-  --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-}
-
-/* Main Order Card Container */
 .order-main-box {
-  width: 100%;
-  max-width: 640px;
-  background: var(--nike-white);
-  border-radius: var(--border-radius);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
   padding: 32px;
-  margin: 24px auto;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--nike-grey-200);
-  font-family: var(--nike-font);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  animation: slideUp 0.5s ease-out forwards;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Scroll Area Styling */
+.order-main-box:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: #e5e7eb;
+}
+
+
 .order-box-scroll {
-  max-height: 320px;
+  margin-top: 8px;
+  max-height: 600px;
   overflow-y: auto;
-  padding-right: 12px;
-  margin-bottom: 24px;
+  padding-right: 8px;
 }
 
 .order-box-scroll::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 
 .order-box-scroll::-webkit-scrollbar-thumb {
-  background: var(--nike-grey-200);
+  background: #e5e7eb;
   border-radius: 10px;
 }
 
-/* Individual Order Row */
 .orders-name-price {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--nike-grey-100);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-color);
+  gap: 24px;
 }
 
 .orders-name-price:last-child {
   border-bottom: none;
 }
 
-/* Dish Image */
 .order-dish-img {
-  width: 64px;
-  height: 64px;
-  border-radius: 12px; /* Modern rounded corners instead of circle */
+  width: 110px;
+  height: 110px;
   object-fit: cover;
-  margin-right: 20px;
-  background: var(--nike-grey-100);
-  border: 1px solid var(--nike-grey-200);
+  border-radius: 14px;
+  background: #f9fafb;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+  transition: var(--transition);
 }
 
-/* Food Name */
+.orders-name-price:hover .order-dish-img {
+  transform: scale(1.05);
+}
+
+
 .title-dish {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
-  color: var(--nike-black);
-  flex: 1;
-  letter-spacing: -0.01em;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.4;
 }
 
-/* Price Box */
+/* Price & Interaction Box */
 .price-box {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-left: auto; /* Replaced fixed margin-left for better responsiveness */
+  gap: 16px;
+  background: #f9fafb;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid #f3f4f6;
 }
 
 .price-box p {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--nike-black);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
   margin: 0;
 }
 
-.price-box img {
-  width: 14px;
-  opacity: 0.8;
+.price-box p:last-child {
+  color: var(--primary);
+  font-size: 16px;
 }
 
-/* Total Price Section */
+/* Footer & Total Section */
 .total-price-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 24px;
-  border-top: 1px solid var(--nike-grey-200);
-  margin-top: 8px;
+  margin-top: 12px;
+  padding: 14px;
+  background: #f9fafb;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
 }
 
 .box-total {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  width: 100%;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .box-total p {
-  font-size: 18px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  color: var(--nike-black);
   margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
-.box-total img {
-  width: 16px;
-  opacity: 0.9;
-  margin-right: 8px;
+.box-total p:nth-last-child(2) { /* Total Label */
+  color: var(--text-main);
+  font-weight: 700;
 }
 
-/* Action Button Styling */
-.order-main-box .verify-button2 {
-  background: var(--nike-black) !important;
-  color: var(--nike-white) !important;
-  border-radius: 30px !important;
-  padding: 10px 24px !important;
-  font-weight: 600 !important;
-  text-transform: none !important;
-  border: none !important;
-  height: auto !important;
-  width: auto !important;
-  min-width: 120px;
-  cursor: pointer;
-  transition: opacity 0.2s ease !important;
-  box-shadow: none !important;
+.box-total p:last-of-type:not(.data-compl) { /* Total Amount */
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.05em;
 }
 
-.order-main-box .verify-button2:hover {
-  opacity: 0.8 !important;
+
+
+
+
+/* Responsive Polish */
+@media (max-width: 960px) {
+  .total-price-box {
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+  
+  .box-total {
+    justify-content: center;
+  }
+  
+  .verify-button2 {
+    width: 100%;
+    margin-left: 0 !important;
+  }
 }
 
-.order-main-box .verify-button2 .data-compl {
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  color: var(--nike-white) !important;
+@media (max-width: 640px) {
+  .orders-name-price {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .order-dish-img {
+    margin: 0 auto;
+  }
+  
+  .price-box {
+    justify-content: center;
+  }
 }

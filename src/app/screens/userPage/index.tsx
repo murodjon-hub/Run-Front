@@ -9,72 +9,71 @@ import { useGlobals } from "../../hooks/useGlobals";
 import { useEffect } from "react";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
 import "../../../css/userPage.css";
 
-
-
 export default function UserPage() {
-const navigate = useNavigate();
-const { authMember } = useGlobals();
+  const navigate = useNavigate();
+  const { authMember } = useGlobals();
 
   useEffect(() => {
-  if (!authMember) {
-    navigate("/");
-  }
+    if (!authMember) {
+      navigate("/");
+    }
   }, [authMember, navigate]);
 
   return (
-    <div className={"user-page"}>
+    <div className="user-page">
       <Container>
-        <Stack className={"my-page-frame"}>
-          <Stack className={"my-page-left"}>
-            <Box display={"flex"} flexDirection={"column"}>
-              <Box className={"menu-name"}>Modify Member Details</Box>
-              <Box className={"menu-content"}>
+        <div className="my-page-frame">
+          {/* LEFT SIDE */}
+          <div className="my-page-left">
+            <div className="settings-wrapper">
+              <div className="menu-name">Modify Member Details</div>
+              <div className="menu-content">
                 <Settings />
-              </Box>
-            </Box>
-          </Stack>
+              </div>
+            </div>
+          </div>
 
-          <Stack className={"my-page-right"}>
-            <Box className={"order-info-box"}>
-              <Box
-                display={"flex"}
-                flexDirection={"column"}
-                alignItems={"center"}
-              >
-                <div className={"order-user-img"}>
-                  <img
-                    src={authMember?.memberImage
+          <div className="my-page-right">
+            <div className="order-info-box">
+              <div className="order-user-img">
+                <img
+                  src={
+                    authMember?.memberImage
                       ? `${serverApi}/${authMember.memberImage}`
-                      :"/icons/default-user.svg"}
-                    className={"order-user-avatar"}
-                  />
-                  <div className={"order-user-icon-box"}>
-                    <img src={
-                      authMember?.memberType === MemberType.RESTAURANT 
-                      ? "/icons/restaurant.svg"
-                      : "/icons/user-badge.svg"} />
-                  </div>
-                </div>
-                <span className={"order-user-name"}>{authMember?.memberNick}</span>
-                <span className={"order-user-prof"}>{authMember?.memberType}</span>
-                <span className={"order-user-prof"}>{authMember?.memberAdress 
-                ? authMember.memberAdress
-                : "No adress"}
-                </span>
-              </Box>
-              <Box className={"user-media-box"}>
+                      : "/icons/default-user.svg"
+                  }
+                  className="order-user-avatar"
+                  alt="User Avatar"
+                />
+              </div>
+
+              <span className="order-user-name">
+                {authMember?.memberNick || "User Name"}
+              </span>
+
+              <span className="order-user-prof">
+                {authMember?.memberType || "USER"}
+              </span>
+
+              <div className="user-media-box">
                 <FacebookIcon />
                 <InstagramIcon />
                 <TelegramIcon />
                 <YouTubeIcon />
-              </Box>
-              <p className={"user-desc"}>{authMember?.memberDesc? authMember?.memberDesc :
-                "No description"}</p>
-            </Box>
-          </Stack>
-        </Stack>
+              </div>
+
+              <div className="user-address-container">
+                <LocationOnIcon />
+                <span className="user-address-text">
+                  {authMember?.memberAdress || "Do not exist"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </Container>
     </div>
   );

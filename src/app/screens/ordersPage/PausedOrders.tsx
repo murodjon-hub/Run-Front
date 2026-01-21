@@ -124,7 +124,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
     />
     <p>Total</p>
     <p>${order.orderTotal}</p>
-    </Box>
+    
         <Button
           value={order._id}
           variant="contained"
@@ -141,6 +141,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
         onClick={processOrderHandler}>
           Payment
         </Button>
+        </Box>
       </Box>
     </Box>
   );
