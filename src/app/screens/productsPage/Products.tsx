@@ -30,6 +30,7 @@ import { serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import { CartItem } from "../../../lib/types/search";
 import { CssVarsProvider } from "@mui/joy/styles";
+import Swal from "sweetalert2";
 
 /* Redux helpers */
 
@@ -104,7 +105,15 @@ export default function Products({ onAdd }: ProductsProps) {
 
   /* Toggle like */
   const toggleLikeHandler = async (product: Product) => {
-  if (!authMember) return;
+  if (!authMember) {
+    Swal.fire({
+      icon: "error",
+      title: "Please login first",
+      text: "You need to be logged in to like products",
+      confirmButtonText: "OK",
+    });
+    return;
+  }
 
   try {
     const url = `${serverApi}/product/${product._id}/like`;
@@ -119,21 +128,25 @@ export default function Products({ onAdd }: ProductsProps) {
       ? (product.productLikes ?? 0) + 1
       : Math.max((product.productLikes ?? 1) - 1, 0);
 
-    // ✅ faqat SHU
     reduxToggleLike({
       productId: product._id,
       isLiked: data.isLiked,
       productLikes: updatedLikes,
     });
   } catch (err) {
+    Swal.fire({
+      icon: "error",
+      title: "Error",
+      text: "Something went wrong. Please try again later.",
+    });
     console.error("Error toggling like:", err);
   }
 };
 
+
   return (
     <div className="products-frame">
       <Container>
-        {/* Header */}
         <Stack
           flexDirection="column"
           alignItems="center"
@@ -182,8 +195,6 @@ export default function Products({ onAdd }: ProductsProps) {
             ))}
           </Box>
         </Stack>
-
-        {/* Product cards */}
         <Stack direction="row" gap="20px">
           <Stack>
             <Box className="btn-box2">
@@ -240,7 +251,8 @@ export default function Products({ onAdd }: ProductsProps) {
                       <Typography className="collection">
                         {product.productCollection}
                       </Typography>
-                      <Box> <IconButton
+                      <Box> 
+                      <IconButton
                       onClick={(e) => {
                         e.stopPropagation(); // prevent card click
                         toggleLikeHandler(product);
@@ -254,7 +266,8 @@ export default function Products({ onAdd }: ProductsProps) {
                       <span style={{ fontSize: 14, marginLeft: 4 }}>
                         {product.productLikes}
                       </span>
-                    </IconButton></Box>
+                    </IconButton>
+                    </Box>
                     </Box>
 
                     <Box className="product-detail">
@@ -272,8 +285,6 @@ export default function Products({ onAdd }: ProductsProps) {
                         <Badge badgeContent={product.productViews ?? 0} />
                       </Box>
                     </Box>
-
-                    {/* Like button */}
                    
                   </Stack>
                 );

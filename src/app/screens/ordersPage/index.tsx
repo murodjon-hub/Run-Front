@@ -99,13 +99,9 @@ export default function OrdersPage() {
     <div className="user-card">
         <Box>
         <img className="user-card-img" 
-        src={authMember?.memberDesc? `${serverApi}/${authMember.memberImage}`
+        src={authMember?.memberImage? `${serverApi}/${authMember.memberImage}`
           : "/icons/default-user.svg"} alt="" />
-        <Box className="user-card-box">
-          <img className="user-card-icon" src={authMember?.memberType === MemberType.RESTAURANT 
-                              ? "/icons/restaurant.svg"
-                              : "/icons/user-badge.svg"} alt="" />
-        </Box>
+    
         <p className="user-card-txt">{authMember?.memberNick}</p>
         <p className="user-card-txt2">{authMember?.memberType}</p>
       </Box>
@@ -120,7 +116,7 @@ export default function OrdersPage() {
 
     <Stack className="payment-card">
     <Box className="card-number">
-     <input type="text" placeholder="Card number : 5243 4090 2002 7495" id="card-number"></input>
+     <input type="text" placeholder="Card number : 5243 4090 2002" id="card-number"></input>
     </Box>
 
      <Box  display={"flex"} flexDirection={"row"} gap={"30px"} >

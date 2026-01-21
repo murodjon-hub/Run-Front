@@ -36,10 +36,17 @@ const sneakerReviews: SneakerReview[] = [
     rating: 5,
   },
   {
+    img: "/img/facebook-profile-picture-affects-chances-of-gettin_fr3n.jpg",
+    name: "Oliver V.",
+    role: "Streetwear Enthusiast",
+    desc: "Great sneakers overall. The design is on-point, and they feel light on my feet. Only minor issue was a slight break-in period where they felt snug, but after a day it was fine.",
+    rating: 4,
+  },
+    {
     img: "/img/happy-woman-pink-turtleneck.jpg",
     name: "Casey V.",
     role: "Streetwear Enthusiast",
-    desc: "Style meets performance. These look just as good with a suit as they do with joggers. Already thinking about copping the other colorway.",
+    desc: "Absolutely love these sneakers! The breathable mesh keeps my feet cool, and the sole has perfect spring. I wear them for gym sessions and daily walks—very versatile.",
     rating: 4,
   },
 ];

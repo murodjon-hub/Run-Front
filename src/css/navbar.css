@@ -249,135 +249,243 @@ border-radius: 24px;
 
 /* BASKET */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --nike-black: #111111;
+  --nike-white: #ffffff;
+  --nike-grey-100: #f5f5f5;
+  --nike-grey-200: #e5e5e5;
+  --nike-grey-400: #707072;
+  --nike-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-nike: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Menu Paper Override */
+.basket-menu-paper {
+  border-radius: 0 !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+  margin-top: 12px !important;
+  border: 1px solid var(--nike-grey-200) !important;
+}
+
 .basket-frame {
-  position: relative;
-  padding: 10px 4px 0px 4px;
-  width: 450px;
-  height: auto;
+  width: 400px;
+  max-height: 85vh;
+  background: var(--nike-white);
+  font-family: var(--nike-font);
+  color: var(--nike-black);
+}
+
+/* Header */
+.basket-header {
+  padding: 24px;
   display: flex;
-  flex-direction: column;
-  background: #f8f8ff;
-  border-radius: 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--nike-grey-200);
 }
 
-.basket-frame .all-check-box {
-  padding: 0px 6px;
-  width: 100%;
-  height: 35px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background: #d7b586;
-  border-width: 1px 0px;
-  border-style: solid;
-  border-color: #343434;
+.header-title {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
 }
 
-.basket-frame .basket-info-box {
-  position: relative;
-  margin-top: 6px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.basket-info-box .product-img {
-  width: 60px;
-  height: 60px;
-  filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 29px;
-}
-
-.basket-info-box .product-name {
-  margin-left: 11px;
-  width: 185px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 30px;
-  color: #000000;
-}
-
-.basket-info-box .product-price {
-  width: 80px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 22px;
-  color: #ae0000;
-}
-
-.basket-info-box
-  .css-11u53oe-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input {
-  padding: 6.5px 14px;
-}
-
-.basket-info-box .css-ece9u5 {
-  min-width: 72px;
-}
-
-.basket-frame .cancel-btn {
-  position: absolute;
-  top: 33%;
-  right: 2%;
+.clear-all {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--nike-grey-400) !important;
+  text-decoration: underline;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.basket-frame .basket-order {
-  margin-top: 10px;
-  width: 100%;
-  height: 64px;
+.clear-all:hover {
+  color: var(--nike-black) !important;
+}
+
+/* Content Area */
+.basket-content {
+  padding: 0 24px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.basket-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.basket-content::-webkit-scrollbar-thumb {
+  background: var(--nike-grey-200);
+}
+
+.empty-cart {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--nike-grey-400);
+}
+
+/* Item Styling */
+.basket-item {
   display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--nike-grey-100);
+}
+
+.basket-item:last-child {
+  border-bottom: none;
+}
+
+.item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  background: var(--nike-grey-100);
+  border-radius: 4px;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.item-name {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin-bottom: 4px !important;
+}
+
+.delete-btn {
+  padding: 0 !important;
+  color: var(--nike-grey-400) !important;
+}
+
+.delete-btn:hover {
+  color: var(--nike-black) !important;
+}
+
+.item-meta {
+  font-size: 14px !important;
+  color: var(--nike-grey-400) !important;
+  margin-bottom: auto !important;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  margin-top: 12px;
 }
 
-.basket-order .price {
-  width: 200px;
+.item-price {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+/* Quantity Controls */
+.quantity-controls {
   display: flex;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 30px;
-  color: #000000;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--nike-grey-200);
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
-.basket-frame .orders-wrapper {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
+.quantity-controls button {
+  background: none;
+  border: none;
+  padding: 0;
   display: flex;
-  flex-direction: column;
-  overflow-y: scroll;
+  align-items: center;
+  cursor: pointer;
+  color: var(--nike-black);
 }
 
-.basket-frame .orders-wrapper::-webkit-scrollbar {
-  width: 10px;
+.quantity-controls button:disabled {
+  color: var(--nike-grey-200);
+  cursor: not-allowed;
 }
 
-.basket-frame .orders-wrapper::-webkit-scrollbar-thumb {
-  background-color: #888;
-  border-radius: 5px;
+.quantity-controls span {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 12px;
+  text-align: center;
 }
 
-.basket-frame .orders-wrapper::-webkit-scrollbar-track {
-  background: #f1f1f1;
+/* Footer Summary */
+.basket-footer {
+  padding: 24px;
+  background: var(--nike-white);
+  border-top: 1px solid var(--nike-grey-200);
 }
 
-.basket-frame .orders-main-wrapper {
-  position: relative;
-  overflow: hidden;
-  margin-top: 10px;
-  width: 100%;
-  height: 260px;
+.delivery-banner {
   display: flex;
-  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--nike-grey-100);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.delivery-icon {
+  color: var(--nike-black);
+  font-size: 20px !important;
+}
+
+.delivery-status {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+.delivery-sub {
+  font-size: 12px !important;
+  color: var(--nike-grey-400) !important;
+  margin-top: 4px !important;
+}
+
+.summary-section {
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.summary-row.total {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Checkout Button */
+.checkout-button {
+  background-color: var(--nike-black) !important;
+  color: var(--nike-white) !important;
+  border-radius: 30px !important;
+  padding: 16px !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition: opacity 0.2s var(--ease-nike) !important;
+}
+
+.checkout-button:hover {
+  opacity: 0.8 !important;
+  background-color: var(--nike-black) !important;
 }
