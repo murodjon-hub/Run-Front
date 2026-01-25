@@ -3,7 +3,7 @@ import { ProductsPageState } from "../../../lib/types/screen";
 import { Product } from "../../../lib/types/product";
 
 const initialState: ProductsPageState = {
-  restaurant: null,
+  seller: null,
   chosenProduct: null,
   products: [],
 };
@@ -12,8 +12,8 @@ const productsPageSlice = createSlice({
   name: "productsPage",
   initialState,
   reducers: {
-    setRestaurant: (state, action: PayloadAction<any>) => {
-      state.restaurant = action.payload;
+    setSeller: (state, action: PayloadAction<any>) => {
+      state.seller = action.payload;
     },
     setChosenProduct: (state, action: PayloadAction<Product>) => {
       state.chosenProduct = action.payload;
@@ -42,7 +42,7 @@ const productsPageSlice = createSlice({
   },
 });
 
-export const { setRestaurant, setChosenProduct, setProducts, toggleLike } =
+export const { setSeller, setChosenProduct, setProducts, toggleLike } =
   productsPageSlice.actions;
 export default productsPageSlice.reducer;
 

@@ -22,7 +22,7 @@ export interface HomePageState {
 
 /* PRODUCTS PAGE */
 export interface ProductsPageState {
-    restaurant: Member | null;
+    seller: Member | null;
     chosenProduct: Product | null;
     products: Product[];
 }

@@ -3,22 +3,17 @@ import { Container, Stack, Box, Button } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import Rating from "@mui/material/Rating";
-import Divider from "../../components/divider";
 import "swiper/css";
 import "swiper/css/navigation";
 import { FreeMode, Navigation, Thumbs } from "swiper";
-
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
 import { useParams } from "react-router-dom";
-
-import { setChosenProduct, setRestaurant } from "./slice";
-import { retrieveChosenProduct, retrieveRestaurant } from "./selector";
-
+import { setChosenProduct, setSeller } from "./slice";
+import { retrieveChosenProduct, retrieveSeller } from "./selector";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
-
 import { Product } from "../../../lib/types/product";
 import { Member } from "../../../lib/types/member";
 import { CartItem } from "../../../lib/types/search";
@@ -28,7 +23,7 @@ import { serverApi } from "../../../lib/config";
 /* REDUX */
 
 const actionDispatch = (dispatch: Dispatch) => ({
-  setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
+  setSeller: (data: Member) => dispatch(setSeller(data)),
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
 });
 
@@ -37,9 +32,9 @@ const chosenProductRetriever = createSelector(
   (chosenProduct) => ({ chosenProduct })
 );
 
-const restaurantRetriever = createSelector(
-  retrieveRestaurant,
-  (restaurant) => ({ restaurant })
+const sellerRetriever = createSelector(
+  retrieveSeller,
+  (seller) => ({ seller })
 );
 
 interface ChosenProductProps {
@@ -48,10 +43,10 @@ interface ChosenProductProps {
 
 export default function ChosenProduct({ onAdd }: ChosenProductProps) {
   const { productId } = useParams<{ productId: string }>();
-  const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
+  const { setSeller, setChosenProduct } = actionDispatch(useDispatch());
 
   const { chosenProduct } = useSelector(chosenProductRetriever);
-  const { restaurant } = useSelector(restaurantRetriever);
+  const { seller } = useSelector(sellerRetriever);
 
   const [selectedSize, setSelectedSize] =
     useState<ProductSizes | null>(null);
@@ -65,8 +60,8 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
       .catch(console.log);
 
     new MemberService()
-      .getRestaurant()
-      .then(setRestaurant)
+      .getSeller()
+      .then(setSeller)
       .catch(console.log);
   }, [productId]);
 
